@@ -3,6 +3,19 @@
 README.md → state/STATUS.md → prompts/MASTER_PROMPT.md → 작업 관련 docs 문서를 읽는다.
 사용자의 최신 지시가 우선한다. 문서에서 '계획됨'인 기능을 구현·실행 완료로 말하지 않는다.
 
+## 명령어로 이어가기
+```
+python tools/next.py              # 지금 이어갈 자리 (경과일·마일스톤·빈 칸·이번 주 행동·열린 결정)
+python tools/next.py --json       # 기계용
+powershell -File tools/life.ps1         # 위를 돌린 뒤 Codex 대화 시작
+powershell -File tools/life.ps1 -StatusOnly
+```
+`next.py` 는 **판정하지 않고 관측값만 낸다.** 아무것도 쓰지 않는다.
+
+**스킬 정본은 `skills/life/SKILL.md` 다.** Codex 는 `~/.codex/skills/life/SKILL.md` 로 그것을 가리키고,
+그 파일은 **포인터이며 내용을 복제하지 않는다** — 복제본은 반드시 뒤처진다.
+Codex·Claude 어느 쪽이든 이 디렉터리에서 시작해 `AGENTS.md` 가 적용되게 한다.
+
 ## 데이터와 판단
 - 현실·진술·추정·미확인·가상 결과를 구분한다. docs/DATA_CONTRACT.md가 정본이다.
 - 사용자 요청에 따라 이전 대화·기억을 출처·기준일·접근 한계가 붙은 draft 후보로 먼저 정리할 수 있다. 현재 사실로 확정하지 않는다.

@@ -1,5 +1,25 @@
 # 변경 이력
 
+## 명령어로 이어가기 — Codex 스킬과 재개 스크립트 — 2026-10-29
+- `tools/next.py` 신규 — **지금 이어갈 자리**를 낸다: 경과일·마일스톤 D-day·tracker 빈 칸 수·
+  이번 주 행동(weeks 문서에서 해당 절을 그대로)·열린 결정·마지막 커밋·작업트리.
+  **판정하지 않고 관측값만 낸다. 아무것도 쓰지 않는다.** `--json` 으로 기계용 출력.
+  주차는 하드코딩하지 않고 weeks 문서의 머리글에서 읽는다 — 문서가 바뀌면 출력도 따라 바뀐다.
+  표 행(`|`)에서만 `null`·`미시작` 을 센다. 산문의 'null' 을 세면 수치가 부풀려진다.
+- `skills/life/SKILL.md` 신규 — **스킬 정본.** 시작 순서, 지금 우선순위(DEC-001·002), 절대 지킬 것 10개,
+  자주 하는 네 가지(실측 기록·검토·새 사실·결정), 열린 것. Codex 0.165 의 SKILL.md 형식을 따랐다.
+- `~/.codex/skills/life/SKILL.md` — **포인터만 둔다.** 내용을 복제하지 않았다 — 복제본은 반드시 뒤처진다.
+  정본 경로와 "orca worktree 의 LIFE 는 다른 작업공간" 경고만 담았다. (저장소 밖이라 git 에 없다)
+- `tools/life.ps1` 신규 — 상태 출력 후 Codex 시작. `-StatusOnly` · `-Exec` · `-Prompt`.
+  **예약·상주 프로세스를 만들지 않는다.** codex 가 없으면 상태까지만 내고 알린다.
+- AGENTS.md 에 "명령어로 이어가기" 절, README 문서 지도·사용 방법, STATUS 에 재개 한 줄 추가.
+- 확인한 것: Codex CLI **0.165.0** 은 `~/.codex/skills/<name>/SKILL.md` 를 쓰고 `AGENTS.md` 를 읽는다.
+  **`~/.codex/prompts` 슬래시 명령은 이 빌드에서 확인되지 않았다** — 그래서 스킬 + 스크립트로 갔다.
+- **실측 확인**(`직접확인`): `codex exec` 로 스킬 목록을 물었더니 **`life` 가 나왔다.**
+  `powershell -File tools/life.ps1 -StatusOnly` 도 한글 출력까지 정상이다.
+  이 PC 에는 **Windows PowerShell 5.1 만 있다**(pwsh 7 없음) — 그래서 문서를 `powershell` 로 적고
+  `life.ps1` 에 **UTF-8 BOM** 을 넣었다. BOM 이 없으면 5.1 이 ANSI 로 읽어 한글이 깨진다.
+
 ## 안정화 기준 확정 — 적자 0 + 수면·건강 — 2026-10-29
 - D-004·Q-069·Q-070 응답 반영. **FACT-0170~0172, SRC-049.** 결정 `decisions/DEC-002-stabilization-target.md` 신규.
 - **D-004: "적자 0, 수면 건강 안정화까지."** DEC-001 이 가정으로 둔 것이 닫혔고 **범위가 넓어졌다.**

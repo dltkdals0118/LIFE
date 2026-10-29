@@ -25,7 +25,8 @@
 | prompts/ | 세션을 재개하는 운영 프롬프트 |
 | docs/ | 구조·데이터·재무·시뮬레이션·검수·개인정보·화면 설계 |
 | docs/SESSION_PROVENANCE.md | 이 저장소가 나온 GPT 세션과 커밋 대조 기록 |
-| tools/ | 보조 스크립트 (세션 원문 복원기) |
+| tools/ | 보조 스크립트. **`next.py` 가 지금 이어갈 자리를 낸다** · `life.ps1` 재개 래퍼 · 계산기 3종 |
+| skills/ | 에이전트 스킬 정본. `life/SKILL.md` — Codex `~/.codex/skills/life` 가 이것을 가리킨다 |
 | intake/ | 9개 영역의 정밀 조사 질문 |
 | templates/ | 사실·기준점·TURN·실행·결정 기록 양식 |
 | reality/ | 출처를 갖춘 현실 기록과 확정 기준점 |
@@ -35,7 +36,12 @@
 | decisions/ | 구조와 선택의 결정 이력 |
 
 ## 사용 방법
-새 대화에서 “LIFE 저장소의 AGENTS.md, state/STATUS.md, prompts/MASTER_PROMPT.md를 읽고 이어서 진행해줘”라고 요청한다.
+```
+python tools/next.py          # 지금 이어갈 자리부터 본다
+powershell -File tools/life.ps1     # 상태를 출력하고 Codex 대화를 시작한다
+```
+또는 새 대화에서 “LIFE 저장소의 AGENTS.md, state/STATUS.md, prompts/MASTER_PROMPT.md를 읽고 이어서 진행해줘”라고 요청한다.
+Codex·Claude 둘 다 `skills/life/SKILL.md` 를 스킬 정본으로 쓴다.
 대화에 저장소 접근이 없다면 접근 가능한 파일을 제공한 범위에서만 진행한다.
 명령 목록은 [워크플로](docs/WORKFLOWS.md)의 대화용 명령이다. 설치된 CLI나 예약 자동화가 아니다.
 

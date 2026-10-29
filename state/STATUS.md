@@ -8,6 +8,7 @@
 - **행동 단위까지 내려옴** — [첫 4주 행동](../execution/2026-10-29-weeks-01-04.md) · [기록 틀](../execution/trackers/) (값은 비어 있다) · [G2 운영 절차](../execution/2026-10-29-outreach-playbook.md)(후순위)
 - **우선순위 전환** — [DEC-001](../decisions/DEC-001-expense-first.md) · FACT-0169
 - **안정화 기준 확정** — **적자 0 + 수면·건강** · [DEC-002](../decisions/DEC-002-stabilization-target.md) · FACT-0170 · 산술 [STABILIZE](../simulation/STABILIZE_20261029.md)
+- **이어가기**: `python tools/next.py` · `powershell -File tools/life.ps1` · 스킬 정본 `skills/life/SKILL.md`
 - 계산기: `tools/goal_math.py` · `tools/housing_plan.py` · `tools/parse_coinpoker.py`. 대시보드: 미구현
 
 ## 지금 가장 중요한 한 가지
