@@ -3839,6 +3839,24 @@
       "review_status": "draft",
       "supersedes": null,
       "note": "직접확인 — 10/12 LGU+ 이동통신 87,712원 및 U+ 인터넷 77,195원 결제. 포인트 적용 후 금액. 실제 해당 월 청구 납부액이며 매달 반복되는 기본요금 또는 위약금·할부·콘텐츠 포함 여부는 미확인. 기존 월 통신 7만원 자기보고(FACT-0077)와 정의가 달라 자동 정정하지 않는다."
+    },
+    {
+      "id": "FACT-0176",
+      "domain": "재정",
+      "key": "available_cash",
+      "value": 5000000,
+      "unit": "KRW",
+      "kind": "self_report",
+      "as_of": "2026-10-31",
+      "recorded_at": "2026-11-02T09:28:22+09:00",
+      "source_ids": [
+        "SRC-109"
+      ],
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "confirmed",
+      "supersedes": null,
+      "note": "10/31 전체 가용 현금 잔액 질문에 500만원으로 답함. 10/28 자기보고 600만원과의 차이는 -100만원(3일 간격)이며 월 적자나 소비로 환산하지 않는다. 9월 말 잔액은 미확인으로 전월 말 대비는 null. FACT-0062는 다른 기준일의 역사적 관측으로 유지한다. 기존 확정 기준점·런웨이 시나리오는 자동 변경하지 않는다."
     }
   ]
 }
