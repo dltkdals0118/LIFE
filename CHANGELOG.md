@@ -1,5 +1,21 @@
 # 변경 이력
 
+## 배포 완료 — 사이트가 앱으로 바뀌었다 — 2026-11-02
+- `public-app:main` 푸시 → Actions `Deploy LIFE app` **success**(테스트 8/8, 빌드 379ms) → Pages 배포.
+- **검증(직접확인)**: 루트 200(앱 HTML) · 번들 200(586KB, Supabase URL·publishable key 주입, 비밀값 없음) ·
+  **`/state/STATUS.md`·`/reality/facts.json`·`/AGENTS.md` 가 전부 404** — 개인 기록이 **사이트에서 사라졌다.**
+  저장소 파일 자체는 GitHub 에서 계속 공개다(FACT-0177, 본인 결정).
+- 번들 404 를 한 번 봤는데 **CDN 전파 지연**이었다. 재요청에서 200 — 결함이 아니다.
+- **Supabase 스키마 적용됨**: `life_workspaces`·`life_mutations`·`save_life_workspace` 생성.
+  anon 접근이 `42501 permission denied` 로 막힌다 — **없는 테이블의 `PGRST205` 와 대조해** 존재와 차단을 함께 확인했다.
+  (적용 직후 편집기에 20줄만 보여 "절반만 들어갔다"고 적었는데 **틀렸다.** 화면 스크롤이었고 전체가 실행됐다.)
+- **코드 분할은 시도했고 보류했다.** `manualChunks` 에서 rolldown 이 Go runtime panic 으로 죽었다.
+  되돌렸다. 단일 페이지라 분할 이득이 작고 gzip 172KB 는 문제가 없다. 사유를 APP_STATUS 에 남겨
+  **다음 세션이 같은 실험을 반복하지 않게** 했다.
+- **로컬 테스트가 가끔 죽는 것은 코드 문제가 아니다**: PGlite(WASM Postgres)가 메모리 압박에서 exit 134.
+  같은 커밋이 CI 에서 8/8 통과한다. 회피법을 APP_STATUS 에 적었다.
+- 남은 것: **두 기기 실연동 검증**(사람 손 필요 — 메일 링크 로그인), 실제 기록 가져오기, Node 20 경고 정리.
+
 ## 웹 앱을 저장소로 들이고 Supabase 를 연결했다 — 2026-11-02
 - 다른 Codex 세션이 `%TEMP%` 에서 만든 앱을 **저장소로 옮겼다.** Temp 는 지워진다 —
   코드가 거기에만 있었다. 백업도 `C:/Users/owner/LIFE-app-wip-backup-20261102` 에 떠 두었다.
