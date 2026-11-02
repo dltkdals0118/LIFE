@@ -3768,6 +3768,77 @@
       "review_status": "confirmed",
       "supersedes": null,
       "note": "Q-070 에 '7.8%대'. 잔액 4,600만·월 납입 80만(FACT-0063)에 대입하면:\n· **월 이자 약 29.9만 / 원금 약 50.1만** — 납입액의 37%가 이자다\n· 잔존 약 **72개월(6.0년)**, 그대로 가면 총이자 약 **1,175만**\n· 금리만 낮추고 기간(72개월)을 유지하면 — **6.0%: 월 −3.8만(총이자 889만)** · **5.0%: 월 −5.9만(총이자 734만)** · **4.0%: 월 −8.0만(총이자 582만)**\n**월 현금흐름 효과는 4~8만으로 작고, 총이자 효과는 286~593만으로 크다.** 둘을 섞지 않는다.\n**금융 판단은 하지 않는다**(AGENTS.md). 전환이 가능한지·유리한지는 대출 종류·고정변동·중도상환수수료·신용 조건에 달렸고 **전부 미확인**이다. 우리가 하는 것은 **조건을 확인하라고 적는 것**까지다.\n관측 하나: **7.8% 는 청약 10만(FACT-0079)의 저축 수익률보다 높을 가능성이 크다.** 다만 현금이 600만뿐이라 유동성 방어가 먼저다 — **선택지 표시이고 권고가 아니다.**"
+    },
+    {
+      "id": "FACT-0173",
+      "domain": "재정",
+      "key": "october_calendar_cashflow_2026",
+      "value": {
+        "calendar_inflow": 4806321,
+        "calendar_outflow": 8268480,
+        "net": -3462159
+      },
+      "unit": "KRW",
+      "kind": "verified",
+      "as_of": "2026-10-31",
+      "recorded_at": "2026-11-02T09:22:36+09:00",
+      "source_ids": [
+        "SRC-107",
+        "SRC-108"
+      ],
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "draft",
+      "supersedes": null,
+      "note": "직접확인 — 10월 1~31일 달력 표시 합산. 계좌 간 이체는 회색 표시로 합계에서 제외되는 사례가 확인된다(10/31). 전체 연결 자산 완전성·이체 분류 정확성은 미확인. 유입에는 급여·포커 회수·정산·이자·캐시백 등이 섞인다. 차액은 앱 기록 순유출이며 실제 보유 현금 감소액이나 순수 소비가 아니다. FACT-0092·0116의 월별 카테고리 지표를 대체하지 않는다."
+    },
+    {
+      "id": "FACT-0174",
+      "domain": "포커",
+      "key": "october_poker_bank_cashflow_2026",
+      "value": {
+        "bank_to_bithumb": 2600000,
+        "bithumb_to_bank": 1674593,
+        "bank_net_outflow": 925407,
+        "deposit_count": 13,
+        "return_count": 4
+      },
+      "unit": "KRW",
+      "kind": "verified",
+      "as_of": "2026-10-31",
+      "recorded_at": "2026-11-02T09:22:36+09:00",
+      "source_ids": [
+        "SRC-107",
+        "SRC-108"
+      ],
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "draft",
+      "supersedes": null,
+      "note": "직접확인 — 각 입금 20만원 13건. 회수 601,266 + 469,488 + 199,001 + 404,838원. 실패 입금 20만원 제외. 빗썸 출금 표시액과 은행 실수령을 구분한다. 게임 손익·바이인·USDT·기초기말 잔액은 미확인. 가계부 달력 합계에 이미 포함된 항목으로 별도 가산 금지."
+    },
+    {
+      "id": "FACT-0175",
+      "domain": "재정",
+      "key": "october_telecom_payments_2026",
+      "value": {
+        "mobile": 87712,
+        "internet": 77195,
+        "total": 164907
+      },
+      "unit": "KRW",
+      "kind": "verified",
+      "as_of": "2026-10-31",
+      "recorded_at": "2026-11-02T09:22:36+09:00",
+      "source_ids": [
+        "SRC-107",
+        "SRC-108"
+      ],
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "draft",
+      "supersedes": null,
+      "note": "직접확인 — 10/12 LGU+ 이동통신 87,712원 및 U+ 인터넷 77,195원 결제. 포인트 적용 후 금액. 실제 해당 월 청구 납부액이며 매달 반복되는 기본요금 또는 위약금·할부·콘텐츠 포함 여부는 미확인. 기존 월 통신 7만원 자기보고(FACT-0077)와 정의가 달라 자동 정정하지 않는다."
     }
   ]
 }

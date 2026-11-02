@@ -163,7 +163,7 @@ def main():
             P(f"  {k:<13} {label:<8} null {b['null']:>3} · 미시작 {b['미시작']:>2}   ({role})")
     tot = sum((b["null"] or 0) + (b["미시작"] or 0) for b in data["trackers"].values())
     if tot and not any(b["note"] for b in data["trackers"].values()):
-        P(f"  → 아직 **실측이 하나도 없다.** 첫 숫자는 월말 현금 잔액 한 줄(1분)이다.")
+        P("  → 빈칸이 남아 있다. 최신 실측과 다음 행동은 state/STATUS.md 를 확인한다.")
     P("")
     if cur and doc:
         P(f"[이번 주 행동]  {WEEKS_DOC}")
