@@ -3857,6 +3857,28 @@
       "review_status": "confirmed",
       "supersedes": null,
       "note": "10/31 전체 가용 현금 잔액 질문에 500만원으로 답함. 10/28 자기보고 600만원과의 차이는 -100만원(3일 간격)이며 월 적자나 소비로 환산하지 않는다. 9월 말 잔액은 미확인으로 전월 말 대비는 null. FACT-0062는 다른 기준일의 역사적 관측으로 유지한다. 기존 확정 기준점·런웨이 시나리오는 자동 변경하지 않는다."
+    },
+    {
+      "id": "FACT-0177",
+      "domain": "목표",
+      "key": "public_repo_exposure_decision",
+      "value": {
+        "저장소": "dltkdals0118/LIFE — PUBLIC 유지",
+        "Pages": "공개 유지",
+        "결정": "그대로 두고 앱 작업 계속"
+      },
+      "unit": null,
+      "kind": "self_report",
+      "as_of": "2026-11-02",
+      "recorded_at": "2026-11-02T10:45:00+09:00",
+      "source_ids": [
+        "SRC-110"
+      ],
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "confirmed",
+      "supersedes": null,
+      "note": "**확인된 사실**: 저장소가 PUBLIC 이고 GitHub Pages 가 저장소 파일을 그대로 서브하고 있었다.\n`https://dltkdals0118.github.io/LIFE/reality/facts.json` 과 `/state/STATUS.md` 가 HTTP 200 으로 열렸다(직접확인 2026-11-02).\n공개본에서 읽히던 것: 채무 46,000,000 · 처방약 복용 중 · **'겸업은 금지돼 있다'와 그 결정 맥락** · 급여 · 현금 · 수면 · 퇴사 시점.\n노출 기간 **2026-10-28 ~ 11-02, 약 5일.** robots.txt 가 없어 **검색 색인 허용 상태**였다(실제 색인 여부 미확인).\n**겸업 항목은 우리 문서가 스스로 ASM-0022 '가장 비싼 실패 모드'라고 적은 것이다.** 비공개 전환·저장소 분리·이력 재작성 선택지를 올렸고 **본인이 '그대로 두고 앱 작업 계속'을 택했다. 본인 결정이므로 그대로 반영한다.**\n**이미 공개된 것은 비공개로 바꿔도 되돌아오지 않는다** — 그래서 이 선택이 새로 만든 위험은 아니고, 추가 노출을 멈출 기회를 쓰지 않은 것이다.\n`private_raw/` 는 `.gitignore` 가 막아 **커밋되지 않았다**(직접확인).\n**지킨 경계**: `state/APP_STATUS.md` 가 이미 정한 '개인 기록 로컬 브랜치를 공개 원격에 통째로 push하지 않는다'를 유지했다. FACT-0173~0177 과 10월 실측은 **로컬에만 있고 푸시하지 않았다.** 푸시한 것은 `app/` 과 `.github/workflows/` 뿐이다."
     }
   ]
 }
