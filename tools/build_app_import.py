@@ -91,6 +91,22 @@ PLANS = [{
     ],
 }]
 
+# 보상은 '사실'이 아니라 **본인이 정하는 장치**다. 비워 두면 기능이 죽으므로 기본 세트를 넣는다.
+# 바꾸라고 둔 값이다 — 앱에서 자유롭게 고치고 지우면 된다.
+# 지금 적자 구간이라 **돈이 들지 않는 것 위주**로 골랐고, 유료는 작은 것 둘만 뒀다.
+REWARDS = [
+    # 배지 — 비용 0. 기록을 이어간 것 자체가 보상이다
+    ("rw-first", "첫 발자국", "digital", 0, 30, "", "무엇이든 하나를 끝까지 해낸 날"),
+    ("rw-month", "한 달을 이어간 사람", "digital", 0, 300, "", "꾸준함은 크기보다 횟수다"),
+    ("rw-habit", "끝까지 가는 습관", "digital", 0, 600, "", "절반이 아니라 끝까지가 쌓였을 때"),
+    # 현실 보상 — 회복·배움 분야 성장으로 열린다
+    ("rw-morning", "알람 없는 주말 아침", "real", 0, 100, "recovery", "돈이 들지 않는 가장 좋은 보상"),
+    ("rw-book", "읽고 싶었던 책 한 권", "real", 20000, 250, "learning", "다 읽지 않아도 된다"),
+    ("rw-movie", "보고 싶던 영화 한 편", "real", 15000, 400, "", "혼자 느긋하게"),
+]
+# 전체 누적 예산(월별로 초기화되지 않는다). 적자 구간이라 작게 잡았다 — **바꿀 값이다.**
+REWARD_BUDGET = 50_000
+
 EVENTS = [{"id": "ev-import", "at": "2026-11-02T14:00:00+09:00",
            "text": "확인된 10월 기록을 가져왔다 — 현금 3건, 포커 2건, 가용시간 1건"}]
 
@@ -107,9 +123,12 @@ def build():
         "plans": PLANS,
         "observations": [{"id": i, "kind": k, "value": v, "date": d, "note": n}
                          for i, k, v, d, n in OBSERVATIONS],
-        "rewards": [],
+        "rewards": [{"id": i, "title": t, "type": ty, "cost": c, "requiredXp": xp,
+                     "domainId": d, "note": n, "status": "wish", "spent": None,
+                     "usedAt": None, "reservedAt": None}
+                    for i, t, ty, c, xp, d, n in REWARDS],
         "reviews": [],
-        "rewardBudget": None,
+        "rewardBudget": REWARD_BUDGET,
         "events": EVENTS,
     }
 
@@ -131,8 +150,9 @@ def main():
     print(f"썼다: {out}")
     print(f"  분야 {len(data['domains'])} · 퀘스트 {len(data['quests'])} · "
           f"플랜 {len(data['plans'])} · 관측 {len(data['observations'])}")
+    print(f"  보상 {len(data['rewards'])} · 예산 {REWARD_BUDGET:,}원")
     print("  수면은 넣지 않았다 — 3일치뿐이고 날짜 대응이 추정이다. 오늘부터 본인이 적는다.")
-    print("  보상·예산은 비워 뒀다. 본인이 정할 몫이다.")
+    print("  보상은 '사실'이 아니라 바꾸라고 둔 기본값이다. 적자 구간이라 무료 위주로 골랐다.")
 
 
 if __name__ == "__main__":
