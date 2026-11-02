@@ -1,0 +1,25 @@
+import {chromium} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+const ws=JSON.parse(readFileSync('../private_raw/life-app-import.json','utf8'));
+const b=await chromium.launch();
+const ctx=await b.newContext({viewport:{width:1440,height:1000}});
+const p=await ctx.newPage();
+await p.addInitScript(()=>{localStorage.setItem('life:mode','personal');localStorage.setItem('life:gate','local');});
+await p.goto('https://dltkdals0118.github.io/LIFE/',{waitUntil:'domcontentloaded'});
+await p.evaluate(async env=>{await new Promise((res,rej)=>{const r=indexedDB.open('keyval-store',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('keyval');
+ r.onsuccess=()=>{const tx=r.result.transaction('keyval','readwrite');
+  tx.objectStore('keyval').put(env,'life:workspace:guest');tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);};
+ r.onerror=()=>rej(r.error);});},{data:ws,revision:0,dirty:false,requestId:'seed'});
+await p.reload({waitUntil:'networkidle'});
+await p.getByRole('button',{name:'나의 기록'}).first().click();
+await p.getByRole('heading',{name:'현금의 흐름'}).waitFor({timeout:15000});
+await p.waitForTimeout(1600);
+const svg=await p.locator('.cash-chart svg').evaluate(e=>{const r=e.getBoundingClientRect();const vb=e.getAttribute('viewBox').split(' ');
+ return {cssW:Math.round(r.width),vbW:Number(vb[2]),ratio:+(r.width/Number(vb[2])).toFixed(3)};});
+const boxes=await p.locator('.cash-point text').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return [r.x,r.right,r.y,e.textContent];}));
+let ov=0;for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const[a1,a2,ay]=boxes[i],[b1,b2,by]=boxes[j];if(Math.abs(ay-by)<8&&a1<b2&&b1<a2)ov++;}
+console.log(`배포본 — SVG ${svg.cssW}px / viewBox ${svg.vbW} = 배율 ${svg.ratio}  (1 이어야 왜곡 없음)`);
+console.log(`라벨 ${boxes.length}개 · 겹침 ${ov}건 · ${boxes.map(x=>x[3]).join(' | ')}`);
+console.log(`포커 카드: ${await p.locator('.poker-card').count()?'있음':'없음'}`);
+await b.close();
