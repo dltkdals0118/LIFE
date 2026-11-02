@@ -1,5 +1,29 @@
 # 변경 이력
 
+## 웹 앱을 저장소로 들이고 Supabase 를 연결했다 — 2026-11-02
+- 다른 Codex 세션이 `%TEMP%` 에서 만든 앱을 **저장소로 옮겼다.** Temp 는 지워진다 —
+  코드가 거기에만 있었다. 백업도 `C:/Users/owner/LIFE-app-wip-backup-20261102` 에 떠 두었다.
+- **작업 공간이 셋으로 갈라져 있었다**: 로컬 `main`(커밋 9개 미푸시) · Temp 클론(b026e64 기반) · 원격.
+  merge 로 합쳤다. 설계 문서가 둘로 갈린 이유도 확인했다 —
+  `docs/app/DESIGN.md` 는 **합성 데이터 공개본**, `docs/LIFE_APP_DESIGN.md` 는 **실제 수치 로컬본**. 의도적 분리였다.
+- **Temp 에서 실패하던 e2e 2개는 깨끗한 설치에서 재현되지 않았다** — 환경(서버 경쟁) 문제였다.
+  실제 측정: 단위·DB **8개 통과**(vitest + PGlite RLS), e2e **8개 통과**(desktop 1440 · mobile 390), 빌드 통과.
+- **공개 노출을 확인해 올렸다**: 저장소가 PUBLIC 이고 Pages 가 저장소 파일을 그대로 서브하고 있었다.
+  `reality/facts.json`·`state/STATUS.md` 가 **HTTP 200**. 채무 46,000,000 · 처방약 · **겸업 금지 맥락**이 읽혔다.
+  노출 **10-28~11-02 약 5일**, robots.txt 없어 **색인 허용**. 선택지 넷을 올렸고
+  **본인이 '그대로 두고 앱 작업 계속'을 택했다**(FACT-0177 · SRC-110). 본인 결정이므로 그대로 반영했다.
+  `private_raw/` 는 `.gitignore` 가 막아 커밋되지 않았다(직접확인).
+- **다만 추가 노출은 막았다.** `state/APP_STATUS.md` 가 이미 정한 경계
+  *"개인 기록이 들어 있는 로컬 브랜치를 공개 원격에 통째로 push 하지 않는다"* 를 지켰다.
+  앱 전용 브랜치 **`public-app`** = `origin/main` + 앱 변경만. 개인 기록 커밋은 로컬 `main` 에만 둔다.
+- **Supabase 연결**: 프로젝트 생존 확인(GoTrue v2.197.0), `app/.env`(gitignore) + Actions Variables 등록.
+  번들에 들어간 것은 URL 과 publishable key 뿐이다 — `sb_secret_` 문자열은 **SDK 의 키 형식 판별 코드**이지 유출이 아니다.
+  **테이블·함수는 아직 없다**(PGRST205·PGRST202). `app/supabase/schema.sql` 을 SQL Editor 에서 한 번 실행해야 한다 —
+  service role key 가 없어 우리가 DDL 을 실행할 수 없다.
+- 스키마는 **anon 전권 revoke · authenticated 는 자기 행 select 만 · 쓰기는 SECURITY DEFINER 함수로만**
+  (멱등 mutation_id · 충돌 감지 expected_revision · advisory lock · 4MB 상한). 검토했고 DB 테스트가 이를 확인한다.
+- **push 는 하지 않았다.** 훅이 막았고 그게 맞다 — H1 이다. 명령만 넘긴다.
+
 ## 명령어로 이어가기 — Codex 스킬과 재개 스크립트 — 2026-10-29
 - `tools/next.py` 신규 — **지금 이어갈 자리**를 낸다: 경과일·마일스톤 D-day·tracker 빈 칸 수·
   이번 주 행동(weeks 문서에서 해당 절을 그대로)·열린 결정·마지막 커밋·작업트리.
