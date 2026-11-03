@@ -705,6 +705,17 @@
       "redacted_summary": "맡은 프로젝트로 DX, TF 팀, 웹앱 기획, 웹블로그/네이버 블로그 자동화를 들었다. 어떤 프로젝트를 맡았는지 한눈에 보는 화면을 원한다며 Pinterest 레퍼런스를 함께 보냈다.",
       "access_mode": "current_conversation",
       "limitation": "**이름만 들었다.** 각각이 무엇인지(조직인지 프로젝트인지), 역할(주도/참여), 기간·마감, 진행 상태가 전부 미확인이다. **'웹블로그/네이버 블로그 자동화'가 회사 일인지 개인 부업인지도 갈리지 않았다** — 겸업 리스크(FACT-0149·0150)와 직결되는 구분이다. 레퍼런스 핀은 로그인 벽으로 열지 못했다."
+    },
+    {
+      "id": "SRC-115",
+      "type": "document",
+      "title": "2026-11-03 Mattermost 조회 — 채널 목록과 DX·TF 채널, 본인 메시지",
+      "stated_at": "2026-11-03",
+      "checked_at": "2026-11-03T10:30:00+09:00",
+      "locator": "WACUS Mattermost (chat.wacus.synology.me) — 팀 채널 64개 목록, WACUS DX·Branding TF·개인정보 TF·광고운영정지 TF 채널 각 25건, from:dltkdals0118 검색",
+      "redacted_summary": "채널명에서 DX=Digital Transformation Team, TF=Branding Task Force 를 확인했다. DX 채널에 11/02 자 요청업무(AI 주간보고서 자동화, 1차 기간 11월)가 본인과 1명에게 배정돼 있다. 본인은 마케팅 4팀 소속이며 웹블로그 발행·TF 리포트 작성·자사 홈페이지 인사이트 업데이트를 맡고 있다.",
+      "access_mode": "read_only_api",
+      "limitation": "최근 25건씩만 읽었고 전체 이력을 보지 않았다. 'DX' 본문 검색은 0건이었다 — 채널명에만 있어서다. **고객사별 상세는 이 기록에 옮기지 않았다.** 각 업무의 공식 마감·평가 기준·투입 시간은 메시지에 없다."
     }
   ]
 }
