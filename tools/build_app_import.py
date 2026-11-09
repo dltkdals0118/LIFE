@@ -15,6 +15,7 @@
 """
 import argparse
 import json
+from pathlib import Path
 import os
 import sys
 
@@ -71,20 +72,16 @@ OBSERVATIONS = [
 # **매일 하는 것은 반복으로 둔다** — 완료하면 다음 회차가 자동으로 생기고, 완료 기록은 그대로 남는다.
 # 그래야 '몇 번 중 몇 번을 끝까지 했나'(완주율)를 셀 수 있다.
 QUESTS = [
-    ("q-cash-monthly", "월말 가용 현금 한 줄 적기", "finance", 1, 5, "2026-11-30",
-     "기준일과 금액을 기록했다. 통장·증권·현금을 합한 가용액.", "plan-g1", "none"),
+    ("q-cash-monthly", "현금 잔액 한 줄 — 이게 유일한 입력이다", "finance", 1, 5, "2026-11-30",
+     "input/inbox.tsv 에 `<날짜>  cash  <잔액>` 한 줄을 적고 커밋했다. 나머지 숫자는 전부 여기서 나온다.", "plan-g1", "monthly"),
     ("q-sleep-daily", "잠들기 전, 오늘의 수면 기록", "recovery", 2, 5, "2026-11-03",
      "취침·기상 시각 또는 총 수면시간을 적었다.", "plan-sleep", "daily"),
-    ("q-poker-log", "포커 입출금 그때그때 적기", "finance", 2, 5, "2026-11-30",
-     "은행→거래소, 거래소→은행 금액과 날짜를 적었다. 게임 손익이 아니라 통장에서 오간 돈.", "plan-poker", "none"),
     ("q-math", "칸아카데미 수학 15분", "learning", 15, 10, "2026-11-03",
      "15분을 풀었다. 포커의 확률·기댓값과 겹치는 단원부터.", "plan-study", "daily"),
     ("q-english", "포커 중에 영어 자료 하나", "learning", 10, 8, "2026-11-03",
      "전략 글·포럼·핸드 리뷰 중 하나를 영어로 읽었다. 포커 시간 안에서 한다.", "plan-study", "daily"),
     ("q-read", "책 10쪽", "learning", 15, 10, "2026-11-03",
      "과학·사회 분야로 10쪽. 다 이해하지 않아도 된다.", "plan-study", "daily"),
-    ("q-ledger-oct", "10월 월별 소비 분석 화면 저장", "finance", 5, 10, "2026-11-03",
-     "가계부 앱의 10월 월 합계와 '이체' 줄이 보이는 화면을 남겼다. G1 비교 기준선이 된다.", "plan-g1", "none"),
     ("q-loan-toss", "토스 대출 조건 확인", "finance", 20, 15, "2026-11-08",
      "잔액·금리·고정변동·중도상환수수료·남은 기간을 적었다. 11월 예정에 3건이 보인다.", "plan-debt", "none"),
     ("q-loan-kb", "KB 대출 조건 확인", "finance", 20, 15, "2026-11-08",
@@ -330,7 +327,29 @@ def build():
                     for i, t, ty, c, xp, d, n in REWARDS],
         "reviews": [],
         "rewardBudget": REWARD_BUDGET,
+        "sim": sim_block(),
         "events": EVENTS,
+    }
+
+
+def sim_block():
+    """예측 엔진이 낸 값 + 레버를 앱으로 넘긴다.
+    앱이 직접 굴려야 '고른 것에 따라 결과가 갈리는' 시뮬레이션이 된다 — 보고서를 보여주는 게 아니라."""
+    root = Path(__file__).resolve().parent.parent
+    fc, sc = root / "simulation" / "_forecast.json", root / "sim" / "scenarios.json"
+    if not (fc.exists() and sc.exists()):
+        return None
+    f = json.loads(fc.read_text(encoding="utf-8"))
+    g = json.loads(sc.read_text(encoding="utf-8"))
+    return {
+        "asOf": f["made_on"], "cash": f["cash_now"], "netMonthly": f["net_monthly"],
+        "startMonth": f["start"], "months": f["months"],
+        "flowBasis": f.get("flow_basis", ""), "incomeNow": f.get("income_now"),
+        "levers": [{"id": l["id"], "name": l["name"], "starts": l["starts"],
+                    "basis": l.get("basis", ""),
+                    "options": [{"key": o["key"], "label": o["label"], "delta": o["delta"],
+                                 "requires": o.get("requires", [])} for o in l["options"]]}
+                   for l in g["levers"]],
     }
 
 
