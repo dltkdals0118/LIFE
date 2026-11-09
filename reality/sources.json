@@ -892,6 +892,28 @@
       "redacted_summary": "\"승진 후 아직 연봉협상이나 계약서 작성 전이여서 몰라.\"",
       "access_mode": "user_statement",
       "limitation": "협상 시점·기준·회사 제시안 모두 미확인."
+    },
+    {
+      "id": "SRC-133",
+      "type": "user_statement",
+      "title": "2026-11-09 본인 발언 — 현금 500만 유지, 11월 지출 약 60만",
+      "stated_at": "2026-11-09",
+      "checked_at": "2026-11-09T16:00:00+09:00",
+      "locator": "대화",
+      "redacted_summary": "\"가용현금 아직 500만 원이고 11월에 60만 원정도 썼어.\"",
+      "access_mode": "user_statement",
+      "limitation": "'60만 정도' 는 어림값이고 포함 범위(카드·고정비)가 미확인이다. 11월 1~9일 부분 기간이다."
+    },
+    {
+      "id": "SRC-134",
+      "type": "document",
+      "title": "2026-11-09 입력함 — cash",
+      "stated_at": "2026-11-09",
+      "checked_at": "2026-11-09T16:48:29+09:00",
+      "locator": "input/inbox.tsv:12",
+      "redacted_summary": "cash = 5000000 · 본인 확인 — 10/31 과 같다",
+      "access_mode": "local_file",
+      "limitation": "본인이 직접 적은 값이다. 자료로 대조하지 않았다."
     }
   ]
 }

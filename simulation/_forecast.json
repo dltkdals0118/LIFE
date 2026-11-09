@@ -292,7 +292,7 @@
       "lever": "식음료 — 카페·간식·식비",
       "option": "8·9월 수준으로",
       "monthly": 2100000,
-      "gain_over_horizon": 9000000,
+      "gain_over_horizon": 12600000,
       "starts": "2026-12",
       "requires": [
         "주 단위 상한을 정하고 지킨다",
@@ -312,6 +312,18 @@
       ]
     },
     {
+      "lever": "과장 승진 — 연봉",
+      "option": "만약 세후 +80만이라면",
+      "monthly": 800000,
+      "gain_over_horizon": 4000000,
+      "starts": "2027-01",
+      "requires": [
+        "DX 1차 결과를 근거로 쓴다",
+        "지각 0 을 유지한다",
+        "자동화 구축 경력을 정리해 간다"
+      ]
+    },
+    {
       "lever": "부업 — SEO·자동화",
       "option": "만약 월 80만이라면",
       "monthly": 800000,
@@ -327,23 +339,11 @@
       "lever": "채무 재조정",
       "option": "만약 채무조정으로 월 20만 준다면",
       "monthly": 200000,
-      "gain_over_horizon": 3060000,
+      "gain_over_horizon": 1200000,
       "starts": "2026-12",
       "requires": [
         "신용회복위원회 1600-5500 에 상담한다",
         "상담만으로 기록이 남는지 먼저 묻는다"
-      ]
-    },
-    {
-      "lever": "과장 승진 — 연봉",
-      "option": "만약 세후 +80만이라면",
-      "monthly": 800000,
-      "gain_over_horizon": 2500000,
-      "starts": "2027-01",
-      "requires": [
-        "DX 1차 결과를 근거로 쓴다",
-        "지각 0 을 유지한다",
-        "자동화 구축 경력을 정리해 간다"
       ]
     },
     {
@@ -404,7 +404,7 @@
       ]
     }
   ],
-  "base_end": -7854118,
+  "base_end": -11094118,
   "scored": [],
   "predictions_added": 0,
   "targets": [
