@@ -4595,6 +4595,57 @@
       "review_status": "draft",
       "supersedes": null,
       "note": "FACT-0172"
+    },
+    {
+      "id": "FACT-0208",
+      "domain": "직장",
+      "key": "promotion_offer_internal",
+      "value": {
+        "무엇": "현 직장에서 진급 제안",
+        "직급": "과장(예상)",
+        "본인의향": "여기 더 다니려고 생각 중",
+        "연봉": "미확인 — 결정의 핵심 변수",
+        "시점": "미확인",
+        "확정도": "'승진할 것 같다' — 확정 통보인지 미확인"
+      },
+      "unit": null,
+      "kind": "stated",
+      "as_of": "2026-11-09",
+      "recorded_at": "2026-11-09T10:00:00+09:00",
+      "source_ids": [
+        "SRC-131"
+      ],
+      "confidence": "본인 진술",
+      "basis": "직접확인 — 본인 발언",
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "draft",
+      "supersedes": null,
+      "note": "**플랜 B(남는다)가 사실상 선택됐다.** 외부 오퍼(FACT-0195)는 보류·거절 방향이다. **그런데 FACT-0196 과 긴장이 있다** — 닷새 전 '위에서 좋게 보진 않아'(지각·업무) 였는데 승진 제안이 왔다. 둘 다 참일 수 있다(승진이 연공·조직 사정일 수 있다). **어느 쪽인지 단정하지 않는다.** 다만 **지각 교정의 필요성은 줄지 않는다**(FACT-0199) — 승진 후에 더 보인다. **새 핵심 미확인: 과장 승진 후 세후 월급.** 적자 0 기준선 377만과 바로 비교된다."
+    },
+    {
+      "id": "FACT-0209",
+      "domain": "직장",
+      "key": "dx_still_in_progress",
+      "value": {
+        "상태": "개발·프로젝트 진행 중",
+        "본인표현": "기간 늘리자",
+        "원래_1차기간": "2026-11"
+      },
+      "unit": null,
+      "kind": "stated",
+      "as_of": "2026-11-09",
+      "recorded_at": "2026-11-09T10:00:00+09:00",
+      "source_ids": [
+        "SRC-131"
+      ],
+      "confidence": "본인 진술",
+      "basis": "직접확인 — 본인 발언",
+      "range": null,
+      "sensitivity": "ordinary",
+      "review_status": "draft",
+      "supersedes": null,
+      "note": "11월 마감이 넘어갔다기보다 **일이 계속 돌고 있다.** 공식 기한이 바뀐 것인지 실무상 늦어지는 것인지는 미확인. 퀘스트 마감을 뒤로 민다 — **마감이 지난 채로 두면 완주율이 오염되고 다른 플랜의 자동 전환이 흔들린다.**"
     }
   ]
 }

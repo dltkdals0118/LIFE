@@ -338,6 +338,9 @@ def main():
     d = derive()
     save("simulation/_derived.json", d)
     write(ROOT / "state" / "NOW.md", now_md(d))
+    fc = subprocess.run([sys.executable, str(ROOT / "sim" / "forecast.py")], capture_output=True,
+                        text=True, encoding="utf-8", errors="replace", cwd=str(ROOT))
+    log.append((fc.stdout or "").strip() or ("예측 실패: " + (fc.stderr or "").strip()[:200]))
     gen = ROOT / "tools" / "build_app_import.py"
     if gen.exists():
         r = subprocess.run([sys.executable, str(gen)], capture_output=True, text=True,

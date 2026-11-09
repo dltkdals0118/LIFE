@@ -1,0 +1,303 @@
+{
+  "made_on": "2026-11-09",
+  "start": "2026-12",
+  "months": 6,
+  "cash_now": 5000000,
+  "net_monthly": -3462159,
+  "cash_as_of": "2026-10-31",
+  "flow_as_of": "2026-10-31",
+  "paths": [
+    {
+      "key": "best",
+      "label": "최선",
+      "picks": {
+        "promo": "A",
+        "spend": "A",
+        "fixed": "A",
+        "poker": "A",
+        "housing": "A"
+      },
+      "rows": [
+        {
+          "month": "2026-12",
+          "flow": -1706752,
+          "cash": 3293248,
+          "lever_gain": 1755407
+        },
+        {
+          "month": "2027-01",
+          "flow": -1206752,
+          "cash": 2086496,
+          "lever_gain": 2255407
+        },
+        {
+          "month": "2027-02",
+          "flow": -1206752,
+          "cash": 879744,
+          "lever_gain": 2255407
+        },
+        {
+          "month": "2027-03",
+          "flow": -1206752,
+          "cash": -327008,
+          "lever_gain": 2255407
+        },
+        {
+          "month": "2027-04",
+          "flow": -956752,
+          "cash": -1283760,
+          "lever_gain": 2505407
+        },
+        {
+          "month": "2027-05",
+          "flow": -956752,
+          "cash": -2240512,
+          "lever_gain": 2505407
+        }
+      ],
+      "end_cash": -2240512,
+      "zero_month": "2027-03",
+      "end_flow": -956752,
+      "requires": [
+        {
+          "lever": "과장 승진 반영",
+          "option": "세후 +50만",
+          "requires": [
+            "승진 확정 통보를 받는다",
+            "DX 1차 결과를 11~12월에 낸다",
+            "지각 0 을 유지한다"
+          ]
+        },
+        {
+          "lever": "비포커 생활비 절감",
+          "option": "월 60만 줄인다",
+          "requires": [
+            "주 단위로 식음료 상한을 정하고 지킨다",
+            "쓰지 않는 정기결제를 정리한다"
+          ]
+        },
+        {
+          "lever": "고정비 — 통신·보험·금리",
+          "option": "월 23만 줄인다",
+          "requires": [
+            "통신 약정을 확인하고 요금제를 바꾼다",
+            "금리 인하 요구권을 쓰거나 대환한다"
+          ]
+        },
+        {
+          "lever": "포커 통장 순유출",
+          "option": "순유출 0 으로",
+          "requires": [
+            "주간 송금 상한을 정하고 지킨다",
+            "입출금을 그때그때 적는다"
+          ]
+        },
+        {
+          "lever": "주거",
+          "option": "월 25만 줄인다",
+          "requires": [
+            "2027-01 까지 대안을 알아본다",
+            "계약서에서 통보 기한을 확인한다"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "likely",
+      "label": "그럴듯한",
+      "picks": {
+        "promo": "B",
+        "spend": "B",
+        "fixed": "B",
+        "poker": "B",
+        "housing": "C"
+      },
+      "rows": [
+        {
+          "month": "2026-12",
+          "flow": -2589456,
+          "cash": 2410544,
+          "lever_gain": 872703
+        },
+        {
+          "month": "2027-01",
+          "flow": -2289456,
+          "cash": 121088,
+          "lever_gain": 1172703
+        },
+        {
+          "month": "2027-02",
+          "flow": -2289456,
+          "cash": -2168368,
+          "lever_gain": 1172703
+        },
+        {
+          "month": "2027-03",
+          "flow": -2289456,
+          "cash": -4457824,
+          "lever_gain": 1172703
+        },
+        {
+          "month": "2027-04",
+          "flow": -2289456,
+          "cash": -6747280,
+          "lever_gain": 1172703
+        },
+        {
+          "month": "2027-05",
+          "flow": -2289456,
+          "cash": -9036736,
+          "lever_gain": 1172703
+        }
+      ],
+      "end_cash": -9036736,
+      "zero_month": "2027-02",
+      "end_flow": -2289456,
+      "requires": [
+        {
+          "lever": "과장 승진 반영",
+          "option": "세후 +30만",
+          "requires": [
+            "승진 확정 통보를 받는다"
+          ]
+        },
+        {
+          "lever": "비포커 생활비 절감",
+          "option": "월 30만 줄인다",
+          "requires": [
+            "쓰지 않는 정기결제를 정리한다"
+          ]
+        },
+        {
+          "lever": "고정비 — 통신·보험·금리",
+          "option": "월 11만 줄인다",
+          "requires": [
+            "통신 약정을 확인하고 요금제를 바꾼다"
+          ]
+        },
+        {
+          "lever": "포커 통장 순유출",
+          "option": "절반으로",
+          "requires": [
+            "주간 송금 상한을 정한다"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "worst",
+      "label": "아무것도 안 하면",
+      "picks": {
+        "promo": "C",
+        "spend": "C",
+        "fixed": "C",
+        "poker": "C",
+        "housing": "C"
+      },
+      "rows": [
+        {
+          "month": "2026-12",
+          "flow": -3462159,
+          "cash": 1537841,
+          "lever_gain": 0
+        },
+        {
+          "month": "2027-01",
+          "flow": -3462159,
+          "cash": -1924318,
+          "lever_gain": 0
+        },
+        {
+          "month": "2027-02",
+          "flow": -3462159,
+          "cash": -5386477,
+          "lever_gain": 0
+        },
+        {
+          "month": "2027-03",
+          "flow": -3462159,
+          "cash": -8848636,
+          "lever_gain": 0
+        },
+        {
+          "month": "2027-04",
+          "flow": -3462159,
+          "cash": -12310795,
+          "lever_gain": 0
+        },
+        {
+          "month": "2027-05",
+          "flow": -3462159,
+          "cash": -15772954,
+          "lever_gain": 0
+        }
+      ],
+      "end_cash": -15772954,
+      "zero_month": "2027-01",
+      "end_flow": -3462159,
+      "requires": []
+    }
+  ],
+  "sensitivity": [
+    {
+      "lever": "포커 통장 순유출",
+      "option": "순유출 0 으로",
+      "monthly": 925407,
+      "gain_over_horizon": 5552442,
+      "starts": "2026-12",
+      "requires": [
+        "주간 송금 상한을 정하고 지킨다",
+        "입출금을 그때그때 적는다"
+      ]
+    },
+    {
+      "lever": "비포커 생활비 절감",
+      "option": "월 60만 줄인다",
+      "monthly": 600000,
+      "gain_over_horizon": 3600000,
+      "starts": "2026-12",
+      "requires": [
+        "주 단위로 식음료 상한을 정하고 지킨다",
+        "쓰지 않는 정기결제를 정리한다"
+      ]
+    },
+    {
+      "lever": "과장 승진 반영",
+      "option": "세후 +50만",
+      "monthly": 500000,
+      "gain_over_horizon": 2500000,
+      "starts": "2027-01",
+      "requires": [
+        "승진 확정 통보를 받는다",
+        "DX 1차 결과를 11~12월에 낸다",
+        "지각 0 을 유지한다"
+      ]
+    },
+    {
+      "lever": "고정비 — 통신·보험·금리",
+      "option": "월 23만 줄인다",
+      "monthly": 230000,
+      "gain_over_horizon": 1380000,
+      "starts": "2026-12",
+      "requires": [
+        "통신 약정을 확인하고 요금제를 바꾼다",
+        "금리 인하 요구권을 쓰거나 대환한다"
+      ]
+    },
+    {
+      "lever": "주거",
+      "option": "월 25만 줄인다",
+      "monthly": 250000,
+      "gain_over_horizon": 500000,
+      "starts": "2027-04",
+      "requires": [
+        "2027-01 까지 대안을 알아본다",
+        "계약서에서 통보 기한을 확인한다"
+      ]
+    }
+  ],
+  "base_end": -15772954,
+  "scored": [],
+  "predictions_added": 0,
+  "overlap_note": "레버끼리 겹치지 않게 나눴다. STABILIZE 의 '절감 100만' 중 40만은 포커 바이인이라 poker 레버로 옮겼고, spend 는 비포커 생활비만 센다. 겹쳐 세면 최선이 과대평가된다."
+}

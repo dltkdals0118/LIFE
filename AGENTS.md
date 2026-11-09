@@ -28,11 +28,11 @@ input/inbox.tsv 에 한 줄 적는다  ->  git commit  ->  훅이 sim/run.py 를
 | | |
 |---|---|
 | 사람이 쓰는 파일 | **`input/inbox.tsv`** — 한 줄 = 한 관측. 형식은 `input/README.md` |
-| 기계가 소유하는 파일 | `state/NOW.md` · `simulation/_derived.json` · `input/.applied.json` — **손으로 고치지 않는다** |
-| 가정 | `sim/assumptions.json` (ASM-0101~) — 값이 아니라 가정이므로 근거·만료가 붙는다 |
+| 기계가 소유하는 파일 | `state/NOW.md` · `simulation/FORECAST.md` · `simulation/_derived.json` · `_forecast.json` · `_predictions.jsonl` · `input/.applied.json` — **손으로 고치지 않는다** |
+| 가정 | `sim/assumptions.json` (ASM-0101~) · `sim/scenarios.json` (레버·경로) — 값이 아니라 가정이므로 근거가 붙는다 |
 | 켜기/끄기 | `git config core.hooksPath .githooks` / `--unset`. 한 번만 건너뛰려면 `LIFE_SIM_SKIP=1 git commit …` |
 | 되돌리기 | 엔진 커밋은 제목이 `sim:` 으로 시작한다. `git revert <커밋>` |
-| 직접 돌리기 | `python sim/run.py` |
+| 직접 돌리기 | `python sim/run.py` (예측까지 같이 돈다) · 예측만 `python sim/forecast.py` |
 
 **엔진이 지키는 것** — 이걸 깨는 변경은 하지 않는다.
 1. **판정하지 않는다.** 숫자와 '왜 못 구했는지'만 낸다. 좋다·나쁘다·점수를 만들지 않는다.
@@ -41,6 +41,18 @@ input/inbox.tsv 에 한 줄 적는다  ->  git commit  ->  훅이 sim/run.py 를
 3. **파생값은 `reality/` 에 쓰지 않는다.** 계약상 `simulated` 는 `simulation/` 전용이다.
 4. **모르는 항목 이름은 조용히 버리지 않고 막는다.** 오타가 기록을 날리는 것보다 낫다.
 5. **자기 경로만 커밋한다.** 훅은 `sim:` 커밋·rebase·merge 중에는 돌지 않는다.
+
+### 앞날 — `simulation/FORECAST.md`
+`sim/forecast.py` 가 같은 커밋에서 같이 돈다. **경우의 수**(최선 / 그럴듯한 / 아무것도 안 하면),
+**손잡이 순위**(레버 하나만 당겼을 때 몇 달 뒤 차이), 경로마다 **무엇이 참이어야 하는가**(체크박스)를 낸다.
+
+**학습형이라는 말의 뜻은 하나다 — 예측을 적어 두고 실제가 들어오면 맞았는지 센다.**
+예측은 `simulation/_predictions.jsonl` 에 (만든 날 · 대상 달 · 경로 · 예측 현금) 으로 쌓이고,
+그 달의 `cash` 기록이 들어오면 `FORECAST.md` 의 「지난 예측은 맞았나」에서 자동으로 대 본다.
+**맞히는 것이 목적이 아니라 어느 가정이 틀렸는지 보려는 것이다** — 같은 방향으로 계속 틀리면 `sim/scenarios.json` 을 고친다.
+
+레버는 **겹치지 않게** 나눠야 한다(`_overlap`). STABILIZE 의 절감 100만 중 40만은 포커 바이인이라
+`poker` 레버로 옮겼다. 겹쳐 세면 최선이 과대평가된다.
 
 **GitHub Actions 로는 못 한다.** 저장소가 공개이고 개인 기록은 로컬 `main` 에만 있다.
 Actions 에서 돌리려면 `reality/`·`state/` 를 공개 원격에 올려야 한다 — 그래서 **로컬 훅이다.**

@@ -29,7 +29,7 @@ LIFE_SIM_RUNNING=1 PYTHONIOENCODING=utf-8 "$PY" sim/run.py >"$LOG" 2>&1
 STATUS=$?
 
 # 3) 엔진이 건드리는 경로만 커밋한다. 남의 변경을 삼키지 않는다.
-PATHS="state/NOW.md simulation/_derived.json reality/facts.json reality/sources.json input/.applied.json"
+PATHS="state/NOW.md simulation/_derived.json simulation/FORECAST.md simulation/_forecast.json simulation/_predictions.jsonl reality/facts.json reality/sources.json input/.applied.json"
 git add -- $PATHS 2>/dev/null
 if git diff --cached --quiet -- $PATHS 2>/dev/null; then
   :
