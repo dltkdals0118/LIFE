@@ -4469,6 +4469,132 @@
       "confidence": "가설",
       "basis": "직접확인(지각 사실·수면 기록·포커 시간) + **추정**(지각과 수면의 인과는 측정된 적이 없다)",
       "note": "**인과를 단정하지 않는다.** 수면 장애는 **치료 중**이고(처방약 복용) 의지 문제로 환원되지 않는다 — 그 판단은 우리 자격 밖이다(H2). 포커 딥런처럼 **본인이 조절 가능한 부분**과 **치료 영역**을 갈라서 봐야 한다. **바뀐 것은 성격이다: 수면이 '건강' 문제에서 '소득' 문제가 됐다.** `plan-sleep` 은 이제 G4(건강)만이 아니라 **직장 유지의 전제**다. **그리고 이건 다음 진료 때 전할 정보다** — 증상이 일상 기능(출근)에 영향을 주기 시작했다는 것은 치료를 보는 쪽에서 알아야 할 변화다. 우리가 약이나 진단을 건드리지는 않는다."
+    },
+    {
+      "id": "FACT-0200",
+      "domain": "재정",
+      "key": "monthly_net_income",
+      "value": 2600000,
+      "unit": "KRW",
+      "kind": "self_report",
+      "as_of": "2026-10-28",
+      "recorded_at": "2026-11-09T11:16:28+09:00",
+      "source_ids": [
+        "SRC-123"
+      ],
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "draft",
+      "supersedes": null,
+      "note": "세후 월급 · FACT-0060"
+    },
+    {
+      "id": "FACT-0201",
+      "domain": "재정",
+      "key": "available_cash",
+      "value": 5000000,
+      "unit": "KRW",
+      "kind": "self_report",
+      "as_of": "2026-10-31",
+      "recorded_at": "2026-11-09T11:16:28+09:00",
+      "source_ids": [
+        "SRC-124"
+      ],
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "draft",
+      "supersedes": null,
+      "note": "본인 확인 · FACT-0176"
+    },
+    {
+      "id": "FACT-0202",
+      "domain": "재정",
+      "key": "monthly_outflow",
+      "value": 8268480,
+      "unit": "KRW",
+      "kind": "self_report",
+      "as_of": "2026-10-31",
+      "recorded_at": "2026-11-09T11:16:28+09:00",
+      "source_ids": [
+        "SRC-125"
+      ],
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "draft",
+      "supersedes": null,
+      "note": "10월 거래 달력 유출 전체(이체 포함) · FACT-0173"
+    },
+    {
+      "id": "FACT-0203",
+      "domain": "재정",
+      "key": "monthly_inflow",
+      "value": 4806321,
+      "unit": "KRW",
+      "kind": "self_report",
+      "as_of": "2026-10-31",
+      "recorded_at": "2026-11-09T11:16:28+09:00",
+      "source_ids": [
+        "SRC-126"
+      ],
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "draft",
+      "supersedes": null,
+      "note": "10월 거래 달력 유입 전체 · FACT-0173"
+    },
+    {
+      "id": "FACT-0204",
+      "domain": "재정",
+      "key": "total_debt",
+      "value": 47000000,
+      "unit": "KRW",
+      "kind": "self_report",
+      "as_of": "2026-11-02",
+      "recorded_at": "2026-11-09T11:16:28+09:00",
+      "source_ids": [
+        "SRC-127"
+      ],
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "draft",
+      "supersedes": null,
+      "note": "토스+KB · FACT-0178"
+    },
+    {
+      "id": "FACT-0205",
+      "domain": "재정",
+      "key": "monthly_debt_payment",
+      "value": 790000,
+      "unit": "KRW",
+      "kind": "self_report",
+      "as_of": "2026-11-02",
+      "recorded_at": "2026-11-09T11:16:28+09:00",
+      "source_ids": [
+        "SRC-128"
+      ],
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "draft",
+      "supersedes": null,
+      "note": "월 납입 합계 · FACT-0178"
+    },
+    {
+      "id": "FACT-0206",
+      "domain": "재정",
+      "key": "debt_interest_rate",
+      "value": 7.8,
+      "unit": "percent",
+      "kind": "self_report",
+      "as_of": "2026-11-02",
+      "recorded_at": "2026-11-09T11:16:28+09:00",
+      "source_ids": [
+        "SRC-129"
+      ],
+      "range": null,
+      "sensitivity": "personal",
+      "review_status": "draft",
+      "supersedes": null,
+      "note": "FACT-0172"
     }
   ]
 }

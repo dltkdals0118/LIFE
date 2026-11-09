@@ -793,6 +793,83 @@
       "redacted_summary": "\"오퍼야. 직무는 SEO / GEO 팀원\" / \"그런 건 아닌데, 최근에 지각도 좀 했었고 일을 잘 못한 부분도 있어서 위에서 좋게 보진 않아.\"",
       "access_mode": "user_statement",
       "limitation": "**세후 월급·고용형태·입사시점·회신기한은 여전히 미확인.** '팀원'이 직급 변화인지도 모른다. 지각 횟수·시점도 구체적으로 말하지 않았다."
+    },
+    {
+      "id": "SRC-123",
+      "type": "document",
+      "title": "2026-10-28 입력함 — income",
+      "stated_at": "2026-10-28",
+      "checked_at": "2026-11-09T11:16:28+09:00",
+      "locator": "input/inbox.tsv:5",
+      "redacted_summary": "income = 2600000 · 세후 월급 · FACT-0060",
+      "access_mode": "local_file",
+      "limitation": "본인이 직접 적은 값이다. 자료로 대조하지 않았다."
+    },
+    {
+      "id": "SRC-124",
+      "type": "document",
+      "title": "2026-10-31 입력함 — cash",
+      "stated_at": "2026-10-31",
+      "checked_at": "2026-11-09T11:16:28+09:00",
+      "locator": "input/inbox.tsv:6",
+      "redacted_summary": "cash = 5000000 · 본인 확인 · FACT-0176",
+      "access_mode": "local_file",
+      "limitation": "본인이 직접 적은 값이다. 자료로 대조하지 않았다."
+    },
+    {
+      "id": "SRC-125",
+      "type": "document",
+      "title": "2026-10-31 입력함 — spend",
+      "stated_at": "2026-10-31",
+      "checked_at": "2026-11-09T11:16:28+09:00",
+      "locator": "input/inbox.tsv:7",
+      "redacted_summary": "spend = 8268480 · 10월 거래 달력 유출 전체(이체 포함) · FACT-0173",
+      "access_mode": "local_file",
+      "limitation": "본인이 직접 적은 값이다. 자료로 대조하지 않았다."
+    },
+    {
+      "id": "SRC-126",
+      "type": "document",
+      "title": "2026-10-31 입력함 — inflow",
+      "stated_at": "2026-10-31",
+      "checked_at": "2026-11-09T11:16:28+09:00",
+      "locator": "input/inbox.tsv:8",
+      "redacted_summary": "inflow = 4806321 · 10월 거래 달력 유입 전체 · FACT-0173",
+      "access_mode": "local_file",
+      "limitation": "본인이 직접 적은 값이다. 자료로 대조하지 않았다."
+    },
+    {
+      "id": "SRC-127",
+      "type": "document",
+      "title": "2026-11-02 입력함 — debt",
+      "stated_at": "2026-11-02",
+      "checked_at": "2026-11-09T11:16:28+09:00",
+      "locator": "input/inbox.tsv:9",
+      "redacted_summary": "debt = 47000000 · 토스+KB · FACT-0178",
+      "access_mode": "local_file",
+      "limitation": "본인이 직접 적은 값이다. 자료로 대조하지 않았다."
+    },
+    {
+      "id": "SRC-128",
+      "type": "document",
+      "title": "2026-11-02 입력함 — debt_payment",
+      "stated_at": "2026-11-02",
+      "checked_at": "2026-11-09T11:16:28+09:00",
+      "locator": "input/inbox.tsv:10",
+      "redacted_summary": "debt_payment = 790000 · 월 납입 합계 · FACT-0178",
+      "access_mode": "local_file",
+      "limitation": "본인이 직접 적은 값이다. 자료로 대조하지 않았다."
+    },
+    {
+      "id": "SRC-129",
+      "type": "document",
+      "title": "2026-11-02 입력함 — rate",
+      "stated_at": "2026-11-02",
+      "checked_at": "2026-11-09T11:16:28+09:00",
+      "locator": "input/inbox.tsv:11",
+      "redacted_summary": "rate = 7.8 · FACT-0172",
+      "access_mode": "local_file",
+      "limitation": "본인이 직접 적은 값이다. 자료로 대조하지 않았다."
     }
   ]
 }
