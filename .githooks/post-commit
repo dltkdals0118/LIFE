@@ -34,7 +34,10 @@ git add -- $PATHS 2>/dev/null
 if git diff --cached --quiet -- $PATHS 2>/dev/null; then
   :
 else
-  SUMMARY=$(sed -n '1p' "$LOG" | cut -c1-72)
+  # cut -c 는 UTF-8 글자를 중간에서 끊는다 — 실제로 '-11,094,118ì' 이 커밋 제목에 남았다.
+  # 첫 줄은 짧으니 그대로 쓰고, 개행만 없앤다.
+  SUMMARY=$(sed -n '1p' "$LOG" | tr -d '
+')
   [ -n "$SUMMARY" ] || SUMMARY="파생값 갱신"
   LIFE_SIM_RUNNING=1 git commit -q -m "sim: $SUMMARY" -- $PATHS
 fi
