@@ -9,7 +9,7 @@ import json
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,7 +40,7 @@ KINDS = {
 }
 # 파생 계산이 찾는 값 -> 그 값을 담을 수 있는 fact key 들 (새 이름 먼저, 옛 이름 뒤)
 LOOKUP = {
-    "cash": ["available_cash", "current_cash"],
+    "cash": ["available_cash", "current_cash", "cash_history"],
     "income": ["monthly_net_income", "current_monthly_net_salary"],
     "spend": ["monthly_outflow"],
     "inflow": ["monthly_inflow"],
@@ -189,6 +189,37 @@ def latest(facts, names):
     return best
 
 
+def cash_series():
+    """현금 기록을 날짜순으로. 한 달에 하나만 적어도 흐름이 나온다."""
+    facts = load("reality/facts.json")["facts"]
+    by_date = {}
+    for f in facts:
+        if (f.get("key") in ("available_cash", "current_cash", "cash_history")
+                and isinstance(f.get("value"), (int, float)) and not isinstance(f.get("value"), bool)
+                and f.get("as_of")):
+            by_date[f["as_of"]] = (f["as_of"], f["value"], f["id"])   # 같은 날은 뒤엣것이 이긴다
+    return [by_date[d] for d in sorted(by_date)]
+
+
+MIN_SPAN_DAYS = 20   # 사흘 간격으로 월 흐름을 내면 말이 안 된다. 실제로 그렇게 나왔었다.
+
+
+def days_between(a, b):
+    return (date.fromisoformat(b) - date.fromisoformat(a)).days
+
+
+def cash_pair():
+    """가장 최근 기록과, 거기서 충분히 떨어진 가장 가까운 이전 기록."""
+    pts = cash_series()
+    if len(pts) < 2:
+        return None
+    last = pts[-1]
+    for p in reversed(pts[:-1]):
+        if days_between(p[0], last[0]) >= MIN_SPAN_DAYS:
+            return p, last
+    return None
+
+
 def derive():
     facts = load("reality/facts.json")["facts"]
     asm = {a["variable"]: a for a in load("sim/assumptions.json")["assumptions"]}
@@ -219,6 +250,24 @@ def derive():
     if need("cash", "spend"):
         out["runway_months_no_inflow"] = round(v["cash"] / v["spend"], 1)
         out["one_month_gap_cost"] = v["spend"]
+    # **가장 싼 길**: 현금 기록 두 개만 있으면 그 사이 순증감이 나온다.
+    pair = cash_pair()
+    if pair:
+        (d0, c0, f0), (d1, c1, f1) = pair
+        span = days_between(d0, d1) / 30.4
+        out["net_from_cash"] = {
+            "per_month": round((c1 - c0) / span),
+            "from": {"date": d0, "cash": c0, "fact": f0},
+            "to": {"date": d1, "cash": c1, "fact": f1},
+            "span_months": round(span, 1),
+            "note": "현금 잔액 두 개의 차이. 가계부를 옮겨 적지 않아도 나온다. "
+                    "다만 **대출을 새로 받으면 현금이 늘어 적자가 가려진다** — 그래서 debt 도 가끔 적는다.",
+        }
+        why.pop("deficit", None)
+    else:
+        why["net_from_cash"] = (
+            "{}일 이상 떨어진 현금 기록이 두 개 필요하다. **한 줄만 더 적으면** 흐름이 나온다 — "
+            "`<날짜>  cash  <그날 잔액>`. **가계부는 옮겨 적지 않아도 된다.**".format(MIN_SPAN_DAYS))
     short = asm["stabilize_remaining_shortfall"]["value"]
     if need("income"):
         out["job_baseline_net_monthly"] = v["income"] + short
@@ -280,6 +329,13 @@ def now_md(d):
         L.append("- **월 {} {}**".format("적자" if g["deficit"] > 0 else "흑자", won(abs(g["deficit"]))))
     if "runway_months_with_income" in g:
         L.append("- 현금이 버티는 기간 — 소득 유지 **{}개월**".format(g["runway_months_with_income"]))
+    if "net_from_cash" in g:
+        n = g["net_from_cash"]
+        word = "줄었다" if n["per_month"] < 0 else "늘었다"
+        L.append("- **현금 잔액으로 본 흐름 — 매달 {} {}** ({} {} → {} {}, {}개월)".format(
+            won(abs(n["per_month"])), word, n["from"]["date"], won(n["from"]["cash"]),
+            n["to"]["date"], won(n["to"]["cash"]), n["span_months"]))
+        L.append("  - 이게 **가장 싼 숫자**다. 한 달에 한 줄이면 된다. " + n["note"].split("다만")[1].strip().join(["다만 ", ""]))
     if "deficit_basis" in g:
         L.append("  - 산식: {}".format(g["deficit_basis"]))
     if "runway_months_no_inflow" in g:

@@ -27,12 +27,18 @@ input/inbox.tsv 에 한 줄 적는다  ->  git commit  ->  훅이 sim/run.py 를
 
 | | |
 |---|---|
-| 사람이 쓰는 파일 | **`input/inbox.tsv`** — 한 줄 = 한 관측. 형식은 `input/README.md` |
+| 사람이 쓰는 파일 | **`input/inbox.tsv`** — **한 달에 한 줄(`cash`)이면 된다.** 형식은 `input/README.md` |
 | 기계가 소유하는 파일 | `state/NOW.md` · `simulation/FORECAST.md` · `simulation/_derived.json` · `_forecast.json` · `_predictions.jsonl` · `input/.applied.json` — **손으로 고치지 않는다** |
 | 가정 | `sim/assumptions.json` (ASM-0101~) · `sim/scenarios.json` (레버·경로) — 값이 아니라 가정이므로 근거가 붙는다 |
 | 켜기/끄기 | `git config core.hooksPath .githooks` / `--unset`. 한 번만 건너뛰려면 `LIFE_SIM_SKIP=1 git commit …` |
 | 되돌리기 | 엔진 커밋은 제목이 `sim:` 으로 시작한다. `git revert <커밋>` |
 | 직접 돌리기 | `python sim/run.py` (예측까지 같이 돈다) · 예측만 `python sim/forecast.py` |
+
+**입력은 최소로 유지한다.** 사용자 지시 2026-11-09: *"다 안 적을거야. 매번 이렇게 가계부를 적어야 하면 너무 힘들어."*
+→ **현금 잔액 두 점의 차이로 월 흐름을 낸다.** 가계부를 옮겨 적지 않아도 예측이 돈다
+(`7/30 1,400만 → 10/31 500만` 으로 매달 −294만이 나왔다). `spend`·`inflow` 는 **선택**이고 더 정밀한 길일 뿐이다.
+**입력을 늘리는 변경은 하지 않는다 — 입력이 많으면 안 적게 되고, 안 적으면 시뮬레이션이 멈춘다.**
+가계부 화면을 사용자가 붙여넣으면 **우리가 읽어서 한 줄로 적는다.** 타이핑을 시키지 않는다.
 
 **엔진이 지키는 것** — 이걸 깨는 변경은 하지 않는다.
 1. **판정하지 않는다.** 숫자와 '왜 못 구했는지'만 낸다. 좋다·나쁘다·점수를 만들지 않는다.
@@ -41,6 +47,7 @@ input/inbox.tsv 에 한 줄 적는다  ->  git commit  ->  훅이 sim/run.py 를
 3. **파생값은 `reality/` 에 쓰지 않는다.** 계약상 `simulated` 는 `simulation/` 전용이다.
 4. **모르는 항목 이름은 조용히 버리지 않고 막는다.** 오타가 기록을 날리는 것보다 낫다.
 5. **자기 경로만 커밋한다.** 훅은 `sim:` 커밋·rebase·merge 중에는 돌지 않는다.
+6. **20일 미만으로 떨어진 두 점으로 월 흐름을 내지 않는다.** 사흘 간격으로 "매달 500만 줄었다"가 나온 적이 있다.
 
 ### 앞날 — `simulation/FORECAST.md`
 `sim/forecast.py` 가 같은 커밋에서 같이 돈다. **경우의 수**(최선 / 그럴듯한 / 아무것도 안 하면),

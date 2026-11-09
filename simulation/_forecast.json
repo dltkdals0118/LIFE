@@ -3,9 +3,9 @@
   "start": "2026-12",
   "months": 6,
   "cash_now": 5000000,
-  "net_monthly": -3462159,
+  "net_monthly": -2941935,
   "cash_as_of": "2026-10-31",
-  "flow_as_of": "2026-10-31",
+  "flow_basis": "현금 잔액 두 개의 차이 (2026-07-30 → 2026-10-31, 3.1개월). **가계부를 옮겨 적지 않았다.**",
   "paths": [
     {
       "key": "best",
@@ -20,44 +20,44 @@
       "rows": [
         {
           "month": "2026-12",
-          "flow": -1706752,
-          "cash": 3293248,
+          "flow": -1186528,
+          "cash": 3813472,
           "lever_gain": 1755407
         },
         {
           "month": "2027-01",
-          "flow": -1706752,
-          "cash": 1586496,
+          "flow": -1186528,
+          "cash": 2626944,
           "lever_gain": 1755407
         },
         {
           "month": "2027-02",
-          "flow": -1706752,
-          "cash": -120256,
+          "flow": -1186528,
+          "cash": 1440416,
           "lever_gain": 1755407
         },
         {
           "month": "2027-03",
-          "flow": -1706752,
-          "cash": -1827008,
+          "flow": -1186528,
+          "cash": 253888,
           "lever_gain": 1755407
         },
         {
           "month": "2027-04",
-          "flow": -1456752,
-          "cash": -3283760,
+          "flow": -936528,
+          "cash": -682640,
           "lever_gain": 2005407
         },
         {
           "month": "2027-05",
-          "flow": -1456752,
-          "cash": -4740512,
+          "flow": -936528,
+          "cash": -1619168,
           "lever_gain": 2005407
         }
       ],
-      "end_cash": -4740512,
-      "zero_month": "2027-02",
-      "end_flow": -1456752,
+      "end_cash": -1619168,
+      "zero_month": "2027-04",
+      "end_flow": -936528,
       "requires": [
         {
           "lever": "비포커 생활비 절감",
@@ -106,44 +106,44 @@
       "rows": [
         {
           "month": "2026-12",
-          "flow": -2589456,
-          "cash": 2410544,
+          "flow": -2069232,
+          "cash": 2930768,
           "lever_gain": 872703
         },
         {
           "month": "2027-01",
-          "flow": -2589456,
-          "cash": -178912,
+          "flow": -2069232,
+          "cash": 861536,
           "lever_gain": 872703
         },
         {
           "month": "2027-02",
-          "flow": -2589456,
-          "cash": -2768368,
+          "flow": -2069232,
+          "cash": -1207696,
           "lever_gain": 872703
         },
         {
           "month": "2027-03",
-          "flow": -2589456,
-          "cash": -5357824,
+          "flow": -2069232,
+          "cash": -3276928,
           "lever_gain": 872703
         },
         {
           "month": "2027-04",
-          "flow": -2589456,
-          "cash": -7947280,
+          "flow": -2069232,
+          "cash": -5346160,
           "lever_gain": 872703
         },
         {
           "month": "2027-05",
-          "flow": -2589456,
-          "cash": -10536736,
+          "flow": -2069232,
+          "cash": -7415392,
           "lever_gain": 872703
         }
       ],
-      "end_cash": -10536736,
-      "zero_month": "2027-01",
-      "end_flow": -2589456,
+      "end_cash": -7415392,
+      "zero_month": "2027-02",
+      "end_flow": -2069232,
       "requires": [
         {
           "lever": "비포커 생활비 절감",
@@ -181,44 +181,44 @@
       "rows": [
         {
           "month": "2026-12",
-          "flow": -3462159,
-          "cash": 1537841,
+          "flow": -2941935,
+          "cash": 2058065,
           "lever_gain": 0
         },
         {
           "month": "2027-01",
-          "flow": -3462159,
-          "cash": -1924318,
+          "flow": -2941935,
+          "cash": -883870,
           "lever_gain": 0
         },
         {
           "month": "2027-02",
-          "flow": -3462159,
-          "cash": -5386477,
+          "flow": -2941935,
+          "cash": -3825805,
           "lever_gain": 0
         },
         {
           "month": "2027-03",
-          "flow": -3462159,
-          "cash": -8848636,
+          "flow": -2941935,
+          "cash": -6767740,
           "lever_gain": 0
         },
         {
           "month": "2027-04",
-          "flow": -3462159,
-          "cash": -12310795,
+          "flow": -2941935,
+          "cash": -9709675,
           "lever_gain": 0
         },
         {
           "month": "2027-05",
-          "flow": -3462159,
-          "cash": -15772954,
+          "flow": -2941935,
+          "cash": -12651610,
           "lever_gain": 0
         }
       ],
-      "end_cash": -15772954,
+      "end_cash": -12651610,
       "zero_month": "2027-01",
-      "end_flow": -3462159,
+      "end_flow": -2941935,
       "requires": []
     }
   ],
@@ -280,29 +280,29 @@
       ]
     }
   ],
-  "base_end": -15772954,
+  "base_end": -12651610,
   "scored": [],
   "predictions_added": 0,
   "targets": [
     {
       "path": "best",
       "label": "최선",
-      "monthly_need": 1456752,
-      "horizon_need": 948102,
+      "monthly_need": 936528,
+      "horizon_need": 323834,
       "effective_months": 5
     },
     {
       "path": "likely",
       "label": "그럴듯한",
-      "monthly_need": 2589456,
-      "horizon_need": 2107347,
+      "monthly_need": 2069232,
+      "horizon_need": 1483078,
       "effective_months": 5
     },
     {
       "path": "worst",
       "label": "아무것도 안 하면",
-      "monthly_need": 3462159,
-      "horizon_need": 3154591,
+      "monthly_need": 2941935,
+      "horizon_need": 2530322,
       "effective_months": 5
     }
   ],

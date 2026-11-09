@@ -38,6 +38,21 @@
     "runway_months_with_income": 1.4,
     "runway_months_no_inflow": 0.6,
     "one_month_gap_cost": 8268480,
+    "net_from_cash": {
+      "per_month": -2941935,
+      "from": {
+        "date": "2026-07-30",
+        "cash": 14000000,
+        "fact": "FACT-0025"
+      },
+      "to": {
+        "date": "2026-10-31",
+        "cash": 5000000,
+        "fact": "FACT-0201"
+      },
+      "span_months": 3.1,
+      "note": "현금 잔액 두 개의 차이. 가계부를 옮겨 적지 않아도 나온다. 다만 **대출을 새로 받으면 현금이 늘어 적자가 가려진다** — 그래서 debt 도 가끔 적는다."
+    },
     "job_baseline_net_monthly": 3770000,
     "rehab_band": [
       {

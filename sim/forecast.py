@@ -107,7 +107,7 @@ def actual_cash_by_month():
     facts = load("reality/facts.json")["facts"]
     out = {}
     for f in facts:
-        if f.get("key") in ("available_cash", "current_cash") and isinstance(f.get("value"), (int, float)):
+        if f.get("key") in ("available_cash", "current_cash", "cash_history") and isinstance(f.get("value"), (int, float)):
             ym = (f.get("as_of") or "")[:7]
             if len(ym) == 7:
                 prev = out.get(ym)
@@ -120,15 +120,22 @@ def build():
     d = load("simulation/_derived.json")
     sc = load("sim/scenarios.json")
     inp, der = d["inputs"], d["derived"]
-    missing = []
-    for k in ("cash", "spend", "inflow"):
-        if k not in inp:
-            missing.append(k)
-    if missing:
-        return None, "예측에 필요한 값이 없다: {} — input/inbox.tsv 에 적으면 돈다.".format(", ".join(missing))
+    if "cash" not in inp:
+        return None, "현금 기록이 없다 — input/inbox.tsv 에 `<날짜>  cash  <잔액>` 한 줄이면 돈다."
 
     cash = inp["cash"]["value"]
-    net = inp["inflow"]["value"] - inp["spend"]["value"]   # 음수면 매달 그만큼 줄어든다
+    # **현금 잔액 두 개의 차이를 1순위로 쓴다.** 가계부를 옮겨 적지 않아도 예측이 돈다.
+    nfc = der.get("net_from_cash")
+    if nfc and nfc.get("span_months", 0) >= 0.5:
+        net = nfc["per_month"]
+        basis = "현금 잔액 두 개의 차이 ({} → {}, {}개월). **가계부를 옮겨 적지 않았다.**".format(
+            nfc["from"]["date"], nfc["to"]["date"], nfc["span_months"])
+    elif "spend" in inp and "inflow" in inp:
+        net = inp["inflow"]["value"] - inp["spend"]["value"]
+        basis = "월 유출·유입 실측 ({}).".format(inp["spend"]["as_of"])
+    else:
+        return None, ("흐름을 낼 수 없다. **현금 잔액을 한 줄 더 적으면** 그 사이 흐름으로 돈다 — "
+                      "`<날짜>  cash  <그날 잔액>`.")
     today = datetime.now(KST)
     start = month_add("{:04d}-{:02d}".format(today.year, today.month), 1)
     months = sc["horizon_months"]
@@ -192,7 +199,7 @@ def build():
     return {
         "made_on": made_on, "start": start, "months": months,
         "cash_now": cash, "net_monthly": net,
-        "cash_as_of": inp["cash"]["as_of"], "flow_as_of": inp["spend"]["as_of"],
+        "cash_as_of": inp["cash"]["as_of"], "flow_basis": basis,
         "paths": paths, "sensitivity": sens, "base_end": base_end,
         "scored": scored, "predictions_added": added, "targets": targets,
         "promo_starts": promo_starts, "income_now": d["inputs"].get("income", {}).get("value"),
@@ -217,7 +224,9 @@ def render(f):
         "| | |",
         "|---|---:|",
         "| 지금 현금 ({}) | {} |".format(f["cash_as_of"], won(f["cash_now"])),
-        "| 손대지 않았을 때 매달 ({} 실측) | {} |".format(f["flow_as_of"], won(f["net_monthly"])),
+        "| 손대지 않았을 때 매달 | {} |".format(won(f["net_monthly"])),
+        "",
+        "흐름의 근거: {}".format(f["flow_basis"]),
         "",
         "## 경로별 — {} 부터 {}달".format(f["start"], f["months"]),
         "",
