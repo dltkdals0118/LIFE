@@ -133,6 +133,7 @@ def build():
     start = month_add("{:04d}-{:02d}".format(today.year, today.month), 1)
     months = sc["horizon_months"]
     levers = sc["levers"]
+    promo_starts = next((l["starts"] for l in levers if l["id"] == "promo"), start)
 
     paths = []
     for p in sc["paths"]:
@@ -159,6 +160,29 @@ def build():
                      "starts": lv["starts"], "requires": best.get("requires", [])})
     sens.sort(key=lambda x: -x["gain_over_horizon"])
 
+    # 승진 후 월급은 미정이고(FACT-0210) 정하는 자리에 본인이 있다.
+    # 그래서 '얼마가 될까' 를 추정하지 않고 '얼마여야 하나' 를 역산한다.
+    def gain_of(picks, ym):
+        g = 0
+        for lv in levers:
+            o = next((x for x in lv["options"] if x["key"] == picks.get(lv["id"], "C")), None)
+            if o and ym >= lv["starts"]:
+                g += o["delta"]
+        return g
+
+    last = month_add(start, months - 1)
+    targets = []
+    for p in sc["paths"]:
+        rows = project(start, months, cash, net, p["picks"], levers)
+        monthly_need = max(0, -(net + gain_of(p["picks"], last)))     # 마지막 달 수지를 0 으로
+        end = rows[-1]["cash"]
+        # 지평 끝에 현금을 0 이상으로 두려면: 부족분을 '승진이 듣기 시작하는 달부터 남은 달 수' 로 나눈다
+        eff = sum(1 for i in range(months) if month_add(start, i) >= promo_starts)
+        horizon_need = max(0, int(round(-end / eff))) if end < 0 and eff else 0
+        targets.append({"path": p["key"], "label": p["label"],
+                        "monthly_need": monthly_need, "horizon_need": horizon_need,
+                        "effective_months": eff})
+
     made_on = today.strftime("%Y-%m-%d")
     preds = [{"made_on": made_on, "month": r["month"], "path": p["key"], "cash": r["cash"]}
              for p in paths for r in p["rows"]]
@@ -170,12 +194,15 @@ def build():
         "cash_now": cash, "net_monthly": net,
         "cash_as_of": inp["cash"]["as_of"], "flow_as_of": inp["spend"]["as_of"],
         "paths": paths, "sensitivity": sens, "base_end": base_end,
-        "scored": scored, "predictions_added": added,
+        "scored": scored, "predictions_added": added, "targets": targets,
+        "promo_starts": promo_starts, "income_now": d["inputs"].get("income", {}).get("value"),
+        "promo_note": sc.get("_promo_note", ""),
         "overlap_note": sc["_overlap"],
     }, None
 
 
 def render(f):
+    last_month = f["paths"][0]["rows"][-1]["month"]
     L = [
         "# 앞으로 {}달 — 경우의 수".format(f["months"]),
         "",
@@ -227,7 +254,28 @@ def render(f):
             s["lever"], s["option"], won(s["monthly"]), won(s["gain_over_horizon"]), s["starts"]))
     L += ["", "> 위에 있을수록 같은 노력으로 더 많이 바뀐다. **시작 달이 늦은 손잡이는 누적이 작게 나온다** — 작아서가 아니라 늦어서다.", ""]
 
-    L += ["## 이 예측이 흔들리는 지점 — 먼저 읽는다", "",
+    L += ["## 협상 목표 — 모르는 값이 아니라 정하러 가는 값이다", "",
+          "승진 후 월급은 **아직 미정**이다(FACT-0210 · 연봉협상·계약서 전).",
+          "**그래서 추정하지 않았다 — 위 경로들은 전부 승진 인상분을 0 으로 둔다.**",
+          "대신 역산한다: 저 경로를 가면서 **세후 월급이 얼마나 더 올라야** 수지가 맞나.", "",
+          "| 경로 | 매달 수지를 0 으로 | {} 현금을 0 이상으로 |".format(last_month),
+          "|---|---:|---:|"]
+    for t in f["targets"]:
+        L.append("| {} | **+{}** | **+{}** |".format(
+            t["label"], won(t["monthly_need"]), won(t["horizon_need"])))
+    if f.get("income_now"):
+        best_t = next((t for t in f["targets"] if t["path"] == "best"), f["targets"][0])
+        L += ["",
+              "- 지금 세후 **{}**. 최선 경로를 가며 매달 수지를 0 으로 만들려면 **세후 월 {}** 이다.".format(
+                  won(f["income_now"]), won(f["income_now"] + best_t["monthly_need"])),
+              "- 아무것도 안 하는 경로에서 같은 것을 하려면 **세후 월 {}**.".format(
+                  won(f["income_now"] + next(t["monthly_need"] for t in f["targets"] if t["path"] == "worst"))),
+              "- 인상은 **{} 부터** 듣는 것으로 뒀다. 그 전 달들은 지금 수지 그대로다.".format(f["promo_starts"]),
+              ""]
+    L += ["> **이 숫자는 '받을 것 같은 금액' 이 아니라 '맞추려면 필요한 금액' 이다.**",
+          "> 회사가 그만큼 줄지는 다른 문제이고, 모자란 만큼은 다른 손잡이로 메우거나 적자로 남는다.",
+          "> 협상에서 쓸 근거는 경로별 체크박스에 있다 — DX 1차 결과, 지각 0, 자동화 구축 경력.", "",
+          "## 이 예측이 흔들리는 지점 — 먼저 읽는다", "",
           "**한 달 실측으로 여섯 달을 굴리고 있다.** 그 한 달이 10월인데, 10월은 앞 두 달보다 나빴다:", "",
           "| 월 | 총지출 | 실지출(이체 제외) |", "|---|---:|---:|",
           "| 2026-08 | 5,859,531원 | 4,055,737원 |",

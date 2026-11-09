@@ -881,6 +881,17 @@
       "redacted_summary": "\"오퍼는 생각해보다가 현재 다니고 있는 회사에서 진급 제안을 줘서 여기 그냥 더 다니려고 생각중이야. 과장으로 승진할 것 같아.\" / DX 는 \"기간 늘리자. 아직 개발이나 프로젝트 진행중이야.\"",
       "access_mode": "user_statement",
       "limitation": "승진 후 연봉·시점·확정도 미확인. 오퍼를 공식 거절했는지도 미확인. DX 공식 기한 변경 여부 미확인."
+    },
+    {
+      "id": "SRC-132",
+      "type": "user_statement",
+      "title": "2026-11-09 본인 발언 — 승진 후 연봉은 아직 미정",
+      "stated_at": "2026-11-09",
+      "checked_at": "2026-11-09T11:00:00+09:00",
+      "locator": "대화",
+      "redacted_summary": "\"승진 후 아직 연봉협상이나 계약서 작성 전이여서 몰라.\"",
+      "access_mode": "user_statement",
+      "limitation": "협상 시점·기준·회사 제시안 모두 미확인."
     }
   ]
 }

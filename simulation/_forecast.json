@@ -11,7 +11,7 @@
       "key": "best",
       "label": "최선",
       "picks": {
-        "promo": "A",
+        "promo": "C",
         "spend": "A",
         "fixed": "A",
         "poker": "A",
@@ -26,48 +26,39 @@
         },
         {
           "month": "2027-01",
-          "flow": -1206752,
-          "cash": 2086496,
-          "lever_gain": 2255407
+          "flow": -1706752,
+          "cash": 1586496,
+          "lever_gain": 1755407
         },
         {
           "month": "2027-02",
-          "flow": -1206752,
-          "cash": 879744,
-          "lever_gain": 2255407
+          "flow": -1706752,
+          "cash": -120256,
+          "lever_gain": 1755407
         },
         {
           "month": "2027-03",
-          "flow": -1206752,
-          "cash": -327008,
-          "lever_gain": 2255407
+          "flow": -1706752,
+          "cash": -1827008,
+          "lever_gain": 1755407
         },
         {
           "month": "2027-04",
-          "flow": -956752,
-          "cash": -1283760,
-          "lever_gain": 2505407
+          "flow": -1456752,
+          "cash": -3283760,
+          "lever_gain": 2005407
         },
         {
           "month": "2027-05",
-          "flow": -956752,
-          "cash": -2240512,
-          "lever_gain": 2505407
+          "flow": -1456752,
+          "cash": -4740512,
+          "lever_gain": 2005407
         }
       ],
-      "end_cash": -2240512,
-      "zero_month": "2027-03",
-      "end_flow": -956752,
+      "end_cash": -4740512,
+      "zero_month": "2027-02",
+      "end_flow": -1456752,
       "requires": [
-        {
-          "lever": "과장 승진 반영",
-          "option": "세후 +50만",
-          "requires": [
-            "승진 확정 통보를 받는다",
-            "DX 1차 결과를 11~12월에 낸다",
-            "지각 0 을 유지한다"
-          ]
-        },
         {
           "lever": "비포커 생활비 절감",
           "option": "월 60만 줄인다",
@@ -106,7 +97,7 @@
       "key": "likely",
       "label": "그럴듯한",
       "picks": {
-        "promo": "B",
+        "promo": "C",
         "spend": "B",
         "fixed": "B",
         "poker": "B",
@@ -121,46 +112,39 @@
         },
         {
           "month": "2027-01",
-          "flow": -2289456,
-          "cash": 121088,
-          "lever_gain": 1172703
+          "flow": -2589456,
+          "cash": -178912,
+          "lever_gain": 872703
         },
         {
           "month": "2027-02",
-          "flow": -2289456,
-          "cash": -2168368,
-          "lever_gain": 1172703
+          "flow": -2589456,
+          "cash": -2768368,
+          "lever_gain": 872703
         },
         {
           "month": "2027-03",
-          "flow": -2289456,
-          "cash": -4457824,
-          "lever_gain": 1172703
+          "flow": -2589456,
+          "cash": -5357824,
+          "lever_gain": 872703
         },
         {
           "month": "2027-04",
-          "flow": -2289456,
-          "cash": -6747280,
-          "lever_gain": 1172703
+          "flow": -2589456,
+          "cash": -7947280,
+          "lever_gain": 872703
         },
         {
           "month": "2027-05",
-          "flow": -2289456,
-          "cash": -9036736,
-          "lever_gain": 1172703
+          "flow": -2589456,
+          "cash": -10536736,
+          "lever_gain": 872703
         }
       ],
-      "end_cash": -9036736,
-      "zero_month": "2027-02",
-      "end_flow": -2289456,
+      "end_cash": -10536736,
+      "zero_month": "2027-01",
+      "end_flow": -2589456,
       "requires": [
-        {
-          "lever": "과장 승진 반영",
-          "option": "세후 +30만",
-          "requires": [
-            "승진 확정 통보를 받는다"
-          ]
-        },
         {
           "lever": "비포커 생활비 절감",
           "option": "월 30만 줄인다",
@@ -263,13 +247,13 @@
     },
     {
       "lever": "과장 승진 반영",
-      "option": "세후 +50만",
+      "option": "만약 세후 +50만이라면",
       "monthly": 500000,
       "gain_over_horizon": 2500000,
       "starts": "2027-01",
       "requires": [
-        "승진 확정 통보를 받는다",
-        "DX 1차 결과를 11~12월에 낸다",
+        "연봉협상에서 그 선을 받아낸다",
+        "DX 1차 결과를 근거로 쓴다",
         "지각 0 을 유지한다"
       ]
     },
@@ -299,5 +283,31 @@
   "base_end": -15772954,
   "scored": [],
   "predictions_added": 0,
+  "targets": [
+    {
+      "path": "best",
+      "label": "최선",
+      "monthly_need": 1456752,
+      "horizon_need": 948102,
+      "effective_months": 5
+    },
+    {
+      "path": "likely",
+      "label": "그럴듯한",
+      "monthly_need": 2589456,
+      "horizon_need": 2107347,
+      "effective_months": 5
+    },
+    {
+      "path": "worst",
+      "label": "아무것도 안 하면",
+      "monthly_need": 3462159,
+      "horizon_need": 3154591,
+      "effective_months": 5
+    }
+  ],
+  "promo_starts": "2027-01",
+  "income_now": 2600000,
+  "promo_note": "승진 인상분은 **모든 경로에서 0** 이다. 미정이고(FACT-0210) 추정하면 최선 경로가 부풀려진다. 필요한 금액은 FORECAST.md 「협상 목표」에서 역산한다.",
   "overlap_note": "레버끼리 겹치지 않게 나눴다. STABILIZE 의 '절감 100만' 중 40만은 포커 바이인이라 poker 레버로 옮겼고, spend 는 비포커 생활비만 센다. 겹쳐 세면 최선이 과대평가된다."
 }

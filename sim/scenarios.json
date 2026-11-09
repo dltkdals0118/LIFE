@@ -4,62 +4,193 @@
   "horizon_months": 6,
   "levers": [
     {
-      "id": "promo", "name": "과장 승진 반영", "sign": "+", "starts": "2027-01",
-      "basis": "FACT-0208 승진 제안. **승진 후 세후 월급은 미확인** — 아래 값은 추정이다.",
+      "id": "promo",
+      "name": "과장 승진 반영",
+      "sign": "+",
+      "starts": "2027-01",
+      "basis": "FACT-0208 승진 제안 · **FACT-0210 연봉은 아직 미정(협상·계약 전)**. 그래서 인상폭을 추정하지 않는다 — 경로에서는 0 으로 두고, 필요한 금액은 「협상 목표」에서 역산한다. 아래 금액은 '만약 이만큼 오른다면' 을 보는 **민감도용**이지 예측이 아니다.",
       "options": [
-        {"key": "A", "label": "세후 +50만", "delta": 500000,
-         "requires": ["승진 확정 통보를 받는다", "DX 1차 결과를 11~12월에 낸다", "지각 0 을 유지한다"]},
-        {"key": "B", "label": "세후 +30만", "delta": 300000,
-         "requires": ["승진 확정 통보를 받는다"]},
-        {"key": "C", "label": "변화 없음", "delta": 0, "requires": []}
+        {
+          "key": "A",
+          "label": "만약 세후 +50만이라면",
+          "delta": 500000,
+          "requires": [
+            "연봉협상에서 그 선을 받아낸다",
+            "DX 1차 결과를 근거로 쓴다",
+            "지각 0 을 유지한다"
+          ]
+        },
+        {
+          "key": "B",
+          "label": "만약 세후 +30만이라면",
+          "delta": 300000,
+          "requires": [
+            "연봉협상에서 그 선을 받아낸다"
+          ]
+        },
+        {
+          "key": "C",
+          "label": "모름 — 0 으로 둔다 (지금)",
+          "delta": 0,
+          "requires": []
+        }
       ]
     },
     {
-      "id": "spend", "name": "비포커 생활비 절감", "sign": "+", "starts": "2026-12",
+      "id": "spend",
+      "name": "비포커 생활비 절감",
+      "sign": "+",
+      "starts": "2026-12",
       "basis": "STABILIZE §4 의 지출 레버에서 포커 바이인 40만을 뺀 몫. 10월 카페·간식+식비 411만이 가장 큰 칸이다.",
       "options": [
-        {"key": "A", "label": "월 60만 줄인다", "delta": 600000,
-         "requires": ["주 단위로 식음료 상한을 정하고 지킨다", "쓰지 않는 정기결제를 정리한다"]},
-        {"key": "B", "label": "월 30만 줄인다", "delta": 300000,
-         "requires": ["쓰지 않는 정기결제를 정리한다"]},
-        {"key": "C", "label": "지금 그대로", "delta": 0, "requires": []}
+        {
+          "key": "A",
+          "label": "월 60만 줄인다",
+          "delta": 600000,
+          "requires": [
+            "주 단위로 식음료 상한을 정하고 지킨다",
+            "쓰지 않는 정기결제를 정리한다"
+          ]
+        },
+        {
+          "key": "B",
+          "label": "월 30만 줄인다",
+          "delta": 300000,
+          "requires": [
+            "쓰지 않는 정기결제를 정리한다"
+          ]
+        },
+        {
+          "key": "C",
+          "label": "지금 그대로",
+          "delta": 0,
+          "requires": []
+        }
       ]
     },
     {
-      "id": "fixed", "name": "고정비 — 통신·보험·금리", "sign": "+", "starts": "2026-12",
+      "id": "fixed",
+      "name": "고정비 — 통신·보험·금리",
+      "sign": "+",
+      "starts": "2026-12",
       "basis": "STABILIZE §4 통신·보험 17만 + 금리 6만. 금리 7.8% 는 FACT-0172.",
       "options": [
-        {"key": "A", "label": "월 23만 줄인다", "delta": 230000,
-         "requires": ["통신 약정을 확인하고 요금제를 바꾼다", "금리 인하 요구권을 쓰거나 대환한다"]},
-        {"key": "B", "label": "월 11만 줄인다", "delta": 110000,
-         "requires": ["통신 약정을 확인하고 요금제를 바꾼다"]},
-        {"key": "C", "label": "손대지 않는다", "delta": 0, "requires": []}
+        {
+          "key": "A",
+          "label": "월 23만 줄인다",
+          "delta": 230000,
+          "requires": [
+            "통신 약정을 확인하고 요금제를 바꾼다",
+            "금리 인하 요구권을 쓰거나 대환한다"
+          ]
+        },
+        {
+          "key": "B",
+          "label": "월 11만 줄인다",
+          "delta": 110000,
+          "requires": [
+            "통신 약정을 확인하고 요금제를 바꾼다"
+          ]
+        },
+        {
+          "key": "C",
+          "label": "손대지 않는다",
+          "delta": 0,
+          "requires": []
+        }
       ]
     },
     {
-      "id": "poker", "name": "포커 통장 순유출", "sign": "+", "starts": "2026-12",
+      "id": "poker",
+      "name": "포커 통장 순유출",
+      "sign": "+",
+      "starts": "2026-12",
       "basis": "FACT-0174 10월 순유출 925,407원(송금 13건·회수 4건). 손익이 아니라 통장에서 오간 돈이다.",
       "options": [
-        {"key": "A", "label": "순유출 0 으로", "delta": 925407,
-         "requires": ["주간 송금 상한을 정하고 지킨다", "입출금을 그때그때 적는다"]},
-        {"key": "B", "label": "절반으로", "delta": 462703,
-         "requires": ["주간 송금 상한을 정한다"]},
-        {"key": "C", "label": "10월 수준 유지", "delta": 0, "requires": []}
+        {
+          "key": "A",
+          "label": "순유출 0 으로",
+          "delta": 925407,
+          "requires": [
+            "주간 송금 상한을 정하고 지킨다",
+            "입출금을 그때그때 적는다"
+          ]
+        },
+        {
+          "key": "B",
+          "label": "절반으로",
+          "delta": 462703,
+          "requires": [
+            "주간 송금 상한을 정한다"
+          ]
+        },
+        {
+          "key": "C",
+          "label": "10월 수준 유지",
+          "delta": 0,
+          "requires": []
+        }
       ]
     },
     {
-      "id": "housing", "name": "주거", "sign": "+", "starts": "2027-04",
+      "id": "housing",
+      "name": "주거",
+      "sign": "+",
+      "starts": "2027-04",
       "basis": "FACT-0171 만료 2027-04. 결정 시점은 2027-01~02. 고정비의 40%다.",
       "options": [
-        {"key": "A", "label": "월 25만 줄인다", "delta": 250000,
-         "requires": ["2027-01 까지 대안을 알아본다", "계약서에서 통보 기한을 확인한다"]},
-        {"key": "C", "label": "지금 조건 유지", "delta": 0, "requires": []}
+        {
+          "key": "A",
+          "label": "월 25만 줄인다",
+          "delta": 250000,
+          "requires": [
+            "2027-01 까지 대안을 알아본다",
+            "계약서에서 통보 기한을 확인한다"
+          ]
+        },
+        {
+          "key": "C",
+          "label": "지금 조건 유지",
+          "delta": 0,
+          "requires": []
+        }
       ]
     }
   ],
   "paths": [
-    {"key": "best", "label": "최선", "picks": {"promo": "A", "spend": "A", "fixed": "A", "poker": "A", "housing": "A"}},
-    {"key": "likely", "label": "그럴듯한", "picks": {"promo": "B", "spend": "B", "fixed": "B", "poker": "B", "housing": "C"}},
-    {"key": "worst", "label": "아무것도 안 하면", "picks": {"promo": "C", "spend": "C", "fixed": "C", "poker": "C", "housing": "C"}}
-  ]
+    {
+      "key": "best",
+      "label": "최선",
+      "picks": {
+        "promo": "C",
+        "spend": "A",
+        "fixed": "A",
+        "poker": "A",
+        "housing": "A"
+      }
+    },
+    {
+      "key": "likely",
+      "label": "그럴듯한",
+      "picks": {
+        "promo": "C",
+        "spend": "B",
+        "fixed": "B",
+        "poker": "B",
+        "housing": "C"
+      }
+    },
+    {
+      "key": "worst",
+      "label": "아무것도 안 하면",
+      "picks": {
+        "promo": "C",
+        "spend": "C",
+        "fixed": "C",
+        "poker": "C",
+        "housing": "C"
+      }
+    }
+  ],
+  "_promo_note": "승진 인상분은 **모든 경로에서 0** 이다. 미정이고(FACT-0210) 추정하면 최선 경로가 부풀려진다. 필요한 금액은 FORECAST.md 「협상 목표」에서 역산한다."
 }
