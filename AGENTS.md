@@ -16,6 +16,35 @@ powershell -File tools/life.ps1 -StatusOnly
 그 파일은 **포인터이며 내용을 복제하지 않는다** — 복제본은 반드시 뒤처진다.
 Codex·Claude 어느 쪽이든 이 디렉터리에서 시작해 `AGENTS.md` 가 적용되게 한다.
 
+## 커밋하면 시뮬레이션이 돈다 (2026-11-09)
+사용자 지시: *"내가 여기에 내용을 입력하고 깃에 커밋 → 자동으로 시뮬레이션 굴러가게끔."*
+
+```
+input/inbox.tsv 에 한 줄 적는다  ->  git commit  ->  훅이 sim/run.py 를 돌린다
+   -> reality/ 에 사실·출처 추가 -> simulation/_derived.json 파생 -> state/NOW.md 다시 씀
+   -> tools/build_app_import.py 재생성 -> 'sim:' 커밋 하나 더
+```
+
+| | |
+|---|---|
+| 사람이 쓰는 파일 | **`input/inbox.tsv`** — 한 줄 = 한 관측. 형식은 `input/README.md` |
+| 기계가 소유하는 파일 | `state/NOW.md` · `simulation/_derived.json` · `input/.applied.json` — **손으로 고치지 않는다** |
+| 가정 | `sim/assumptions.json` (ASM-0101~) — 값이 아니라 가정이므로 근거·만료가 붙는다 |
+| 켜기/끄기 | `git config core.hooksPath .githooks` / `--unset`. 한 번만 건너뛰려면 `LIFE_SIM_SKIP=1 git commit …` |
+| 되돌리기 | 엔진 커밋은 제목이 `sim:` 으로 시작한다. `git revert <커밋>` |
+| 직접 돌리기 | `python sim/run.py` |
+
+**엔진이 지키는 것** — 이걸 깨는 변경은 하지 않는다.
+1. **판정하지 않는다.** 숫자와 '왜 못 구했는지'만 낸다. 좋다·나쁘다·점수를 만들지 않는다.
+2. **모르는 값을 0 으로 채우지 않는다.** 안 적으면 `NOW.md` 가 *'이 줄을 적으면 채워진다'* 로 남긴다.
+   **퀘스트가 하던 일(가서 알아봐)을 여기가 한다.**
+3. **파생값은 `reality/` 에 쓰지 않는다.** 계약상 `simulated` 는 `simulation/` 전용이다.
+4. **모르는 항목 이름은 조용히 버리지 않고 막는다.** 오타가 기록을 날리는 것보다 낫다.
+5. **자기 경로만 커밋한다.** 훅은 `sim:` 커밋·rebase·merge 중에는 돌지 않는다.
+
+**GitHub Actions 로는 못 한다.** 저장소가 공개이고 개인 기록은 로컬 `main` 에만 있다.
+Actions 에서 돌리려면 `reality/`·`state/` 를 공개 원격에 올려야 한다 — 그래서 **로컬 훅이다.**
+
 ## 데이터와 판단
 - 현실·진술·추정·미확인·가상 결과를 구분한다. docs/DATA_CONTRACT.md가 정본이다.
 - 사용자 요청에 따라 이전 대화·기억을 출처·기준일·접근 한계가 붙은 draft 후보로 먼저 정리할 수 있다. 현재 사실로 확정하지 않는다.
