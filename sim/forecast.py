@@ -45,7 +45,7 @@ def project(start_ym, months, cash, net_monthly, picks, levers):
         ym = month_add(start_ym, i)
         gain = 0
         for lv in levers:
-            opt = next((o for o in lv["options"] if o["key"] == picks.get(lv["id"], "C")), None)
+            opt = next((o for o in lv["options"] if o["key"] == picks.get(lv["id"])), None)
             if opt and ym >= lv["starts"]:
                 gain += opt["delta"]
         flow = net_monthly + gain
@@ -58,7 +58,7 @@ def requirements(picks, levers):
     """이 경로가 성립하려면 참이어야 하는 것들. 레버 순서를 유지한다."""
     out = []
     for lv in levers:
-        opt = next((o for o in lv["options"] if o["key"] == picks.get(lv["id"], "C")), None)
+        opt = next((o for o in lv["options"] if o["key"] == picks.get(lv["id"])), None)
         if opt and opt.get("requires"):
             out.append({"lever": lv["name"], "option": opt["label"], "requires": opt["requires"]})
     return out
@@ -154,7 +154,11 @@ def build():
         })
 
     # 레버 하나만 최선으로 바꿨을 때 — 어느 손잡이가 제일 크냐
-    base = {lv["id"]: "C" for lv in levers}
+    def neutral(lv):
+        z = [o for o in lv["options"] if o["delta"] == 0]
+        return (z[0] if z else min(lv["options"], key=lambda o: abs(o["delta"])))["key"]
+
+    base = {lv["id"]: neutral(lv) for lv in levers}
     base_end = project(start, months, cash, net, base, levers)[-1]["cash"]
     sens = []
     for lv in levers:
@@ -172,7 +176,7 @@ def build():
     def gain_of(picks, ym):
         g = 0
         for lv in levers:
-            o = next((x for x in lv["options"] if x["key"] == picks.get(lv["id"], "C")), None)
+            o = next((x for x in lv["options"] if x["key"] == picks.get(lv["id"])), None)
             if o and ym >= lv["starts"]:
                 g += o["delta"]
         return g

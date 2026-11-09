@@ -3,76 +3,107 @@
   "start": "2026-12",
   "months": 6,
   "cash_now": 5000000,
-  "net_monthly": -2941935,
-  "cash_as_of": "2026-10-31",
-  "flow_basis": "현금 잔액 두 개의 차이 (2026-07-30 → 2026-10-31, 3.1개월). **가계부를 옮겨 적지 않았다.**",
+  "net_monthly": -2682353,
+  "cash_as_of": "2026-11-09",
+  "flow_basis": "현금 잔액 두 개의 차이 (2026-07-30 → 2026-11-09, 3.4개월). **가계부를 옮겨 적지 않았다.**",
   "paths": [
     {
       "key": "best",
       "label": "최선",
       "picks": {
-        "promo": "C",
-        "spend": "A",
-        "fixed": "A",
+        "food": "A",
+        "subs": "A",
+        "telecom": "A",
+        "insurance": "A",
+        "rate": "A",
         "poker": "A",
-        "housing": "A"
+        "housing": "A",
+        "promo": "D",
+        "side": "C",
+        "restructure": "B"
       },
       "rows": [
         {
           "month": "2026-12",
-          "flow": -1186528,
-          "cash": 3813472,
-          "lever_gain": 1755407
+          "flow": 733054,
+          "cash": 5733054,
+          "lever_gain": 3415407
         },
         {
           "month": "2027-01",
-          "flow": -1186528,
-          "cash": 2626944,
-          "lever_gain": 1755407
+          "flow": 733054,
+          "cash": 6466108,
+          "lever_gain": 3415407
         },
         {
           "month": "2027-02",
-          "flow": -1186528,
-          "cash": 1440416,
-          "lever_gain": 1755407
+          "flow": 733054,
+          "cash": 7199162,
+          "lever_gain": 3415407
         },
         {
           "month": "2027-03",
-          "flow": -1186528,
-          "cash": 253888,
-          "lever_gain": 1755407
+          "flow": 733054,
+          "cash": 7932216,
+          "lever_gain": 3415407
         },
         {
           "month": "2027-04",
-          "flow": -936528,
-          "cash": -682640,
-          "lever_gain": 2005407
+          "flow": 1233054,
+          "cash": 9165270,
+          "lever_gain": 3915407
         },
         {
           "month": "2027-05",
-          "flow": -936528,
-          "cash": -1619168,
-          "lever_gain": 2005407
+          "flow": 1233054,
+          "cash": 10398324,
+          "lever_gain": 3915407
         }
       ],
-      "end_cash": -1619168,
-      "zero_month": "2027-04",
-      "end_flow": -936528,
+      "end_cash": 10398324,
+      "zero_month": null,
+      "end_flow": 1233054,
       "requires": [
         {
-          "lever": "비포커 생활비 절감",
-          "option": "월 60만 줄인다",
+          "lever": "식음료 — 카페·간식·식비",
+          "option": "8·9월 수준으로",
           "requires": [
-            "주 단위로 식음료 상한을 정하고 지킨다",
-            "쓰지 않는 정기결제를 정리한다"
+            "주 단위 상한을 정하고 지킨다",
+            "배달·카페를 주 N회로 못 박는다",
+            "장보기로 바꾼다"
           ]
         },
         {
-          "lever": "고정비 — 통신·보험·금리",
-          "option": "월 23만 줄인다",
+          "lever": "구독·정기결제",
+          "option": "월 7만 줄인다",
           "requires": [
-            "통신 약정을 확인하고 요금제를 바꾼다",
-            "금리 인하 요구권을 쓰거나 대환한다"
+            "결제 내역에서 구독을 전부 찾아낸다",
+            "안 쓰는 것을 해지한다"
+          ]
+        },
+        {
+          "lever": "통신 요금",
+          "option": "알뜰폰으로 — 월 10만",
+          "requires": [
+            "약정과 위약금을 확인한다",
+            "번호이동 가능 시점을 확인한다"
+          ]
+        },
+        {
+          "lever": "보험",
+          "option": "월 10만 줄인다",
+          "requires": [
+            "중복 보장을 찾는다",
+            "**보장 공백이 생기는지 먼저 본다**"
+          ]
+        },
+        {
+          "lever": "대출 금리",
+          "option": "대환으로 — 월 12만",
+          "requires": [
+            "중도상환수수료를 확인한다",
+            "갈아탈 상품을 비교한다",
+            "신용점수 영향을 본다"
           ]
         },
         {
@@ -81,6 +112,110 @@
           "requires": [
             "주간 송금 상한을 정하고 지킨다",
             "입출금을 그때그때 적는다"
+          ]
+        },
+        {
+          "lever": "주거",
+          "option": "월 50만 줄인다",
+          "requires": [
+            "2027-01 까지 대안을 알아본다",
+            "계약서에서 통보 기한을 확인한다",
+            "이사 비용을 계산에 넣는다"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "likely",
+      "label": "그럴듯한",
+      "picks": {
+        "food": "C",
+        "subs": "B",
+        "telecom": "B",
+        "insurance": "C",
+        "rate": "B",
+        "poker": "B",
+        "housing": "B",
+        "promo": "D",
+        "side": "C",
+        "restructure": "B"
+      },
+      "rows": [
+        {
+          "month": "2026-12",
+          "flow": -1479650,
+          "cash": 3520350,
+          "lever_gain": 1202703
+        },
+        {
+          "month": "2027-01",
+          "flow": -1479650,
+          "cash": 2040700,
+          "lever_gain": 1202703
+        },
+        {
+          "month": "2027-02",
+          "flow": -1479650,
+          "cash": 561050,
+          "lever_gain": 1202703
+        },
+        {
+          "month": "2027-03",
+          "flow": -1479650,
+          "cash": -918600,
+          "lever_gain": 1202703
+        },
+        {
+          "month": "2027-04",
+          "flow": -1229650,
+          "cash": -2148250,
+          "lever_gain": 1452703
+        },
+        {
+          "month": "2027-05",
+          "flow": -1229650,
+          "cash": -3377900,
+          "lever_gain": 1452703
+        }
+      ],
+      "end_cash": -3377900,
+      "zero_month": "2027-03",
+      "end_flow": -1229650,
+      "requires": [
+        {
+          "lever": "식음료 — 카페·간식·식비",
+          "option": "월 60만 줄인다",
+          "requires": [
+            "주 단위 상한을 정한다"
+          ]
+        },
+        {
+          "lever": "구독·정기결제",
+          "option": "월 3만 줄인다",
+          "requires": [
+            "안 쓰는 것 한둘을 해지한다"
+          ]
+        },
+        {
+          "lever": "통신 요금",
+          "option": "요금제만 낮춰 — 월 5만",
+          "requires": [
+            "약정을 확인한다"
+          ]
+        },
+        {
+          "lever": "대출 금리",
+          "option": "금리 인하 요구권 — 월 6만",
+          "requires": [
+            "토스·KB 각각에 신청한다",
+            "승진·재직 서류를 낸다"
+          ]
+        },
+        {
+          "lever": "포커 통장 순유출",
+          "option": "절반으로",
+          "requires": [
+            "주간 송금 상한을 정한다"
           ]
         },
         {
@@ -94,135 +229,77 @@
       ]
     },
     {
-      "key": "likely",
-      "label": "그럴듯한",
-      "picks": {
-        "promo": "C",
-        "spend": "B",
-        "fixed": "B",
-        "poker": "B",
-        "housing": "C"
-      },
-      "rows": [
-        {
-          "month": "2026-12",
-          "flow": -2069232,
-          "cash": 2930768,
-          "lever_gain": 872703
-        },
-        {
-          "month": "2027-01",
-          "flow": -2069232,
-          "cash": 861536,
-          "lever_gain": 872703
-        },
-        {
-          "month": "2027-02",
-          "flow": -2069232,
-          "cash": -1207696,
-          "lever_gain": 872703
-        },
-        {
-          "month": "2027-03",
-          "flow": -2069232,
-          "cash": -3276928,
-          "lever_gain": 872703
-        },
-        {
-          "month": "2027-04",
-          "flow": -2069232,
-          "cash": -5346160,
-          "lever_gain": 872703
-        },
-        {
-          "month": "2027-05",
-          "flow": -2069232,
-          "cash": -7415392,
-          "lever_gain": 872703
-        }
-      ],
-      "end_cash": -7415392,
-      "zero_month": "2027-02",
-      "end_flow": -2069232,
-      "requires": [
-        {
-          "lever": "비포커 생활비 절감",
-          "option": "월 30만 줄인다",
-          "requires": [
-            "쓰지 않는 정기결제를 정리한다"
-          ]
-        },
-        {
-          "lever": "고정비 — 통신·보험·금리",
-          "option": "월 11만 줄인다",
-          "requires": [
-            "통신 약정을 확인하고 요금제를 바꾼다"
-          ]
-        },
-        {
-          "lever": "포커 통장 순유출",
-          "option": "절반으로",
-          "requires": [
-            "주간 송금 상한을 정한다"
-          ]
-        }
-      ]
-    },
-    {
       "key": "worst",
       "label": "아무것도 안 하면",
       "picks": {
-        "promo": "C",
-        "spend": "C",
-        "fixed": "C",
+        "food": "D",
+        "subs": "C",
+        "telecom": "C",
+        "insurance": "C",
+        "rate": "C",
         "poker": "C",
-        "housing": "C"
+        "housing": "C",
+        "promo": "D",
+        "side": "C",
+        "restructure": "B"
       },
       "rows": [
         {
           "month": "2026-12",
-          "flow": -2941935,
-          "cash": 2058065,
+          "flow": -2682353,
+          "cash": 2317647,
           "lever_gain": 0
         },
         {
           "month": "2027-01",
-          "flow": -2941935,
-          "cash": -883870,
+          "flow": -2682353,
+          "cash": -364706,
           "lever_gain": 0
         },
         {
           "month": "2027-02",
-          "flow": -2941935,
-          "cash": -3825805,
+          "flow": -2682353,
+          "cash": -3047059,
           "lever_gain": 0
         },
         {
           "month": "2027-03",
-          "flow": -2941935,
-          "cash": -6767740,
+          "flow": -2682353,
+          "cash": -5729412,
           "lever_gain": 0
         },
         {
           "month": "2027-04",
-          "flow": -2941935,
-          "cash": -9709675,
+          "flow": -2682353,
+          "cash": -8411765,
           "lever_gain": 0
         },
         {
           "month": "2027-05",
-          "flow": -2941935,
-          "cash": -12651610,
+          "flow": -2682353,
+          "cash": -11094118,
           "lever_gain": 0
         }
       ],
-      "end_cash": -12651610,
+      "end_cash": -11094118,
       "zero_month": "2027-01",
-      "end_flow": -2941935,
+      "end_flow": -2682353,
       "requires": []
     }
   ],
   "sensitivity": [
+    {
+      "lever": "식음료 — 카페·간식·식비",
+      "option": "8·9월 수준으로",
+      "monthly": 2100000,
+      "gain_over_horizon": 9000000,
+      "starts": "2026-12",
+      "requires": [
+        "주 단위 상한을 정하고 지킨다",
+        "배달·카페를 주 N회로 못 박는다",
+        "장보기로 바꾼다"
+      ]
+    },
     {
       "lever": "포커 통장 순유출",
       "option": "순유출 0 으로",
@@ -235,79 +312,126 @@
       ]
     },
     {
-      "lever": "비포커 생활비 절감",
-      "option": "월 60만 줄인다",
-      "monthly": 600000,
-      "gain_over_horizon": 3600000,
-      "starts": "2026-12",
+      "lever": "부업 — SEO·자동화",
+      "option": "만약 월 80만이라면",
+      "monthly": 800000,
+      "gain_over_horizon": 4000000,
+      "starts": "2027-01",
       "requires": [
-        "주 단위로 식음료 상한을 정하고 지킨다",
-        "쓰지 않는 정기결제를 정리한다"
+        "무상 진단서를 새로 만든다",
+        "첫 거래를 한 건 만든다",
+        "겸업 규정을 확인한다"
       ]
     },
     {
-      "lever": "과장 승진 반영",
-      "option": "만약 세후 +50만이라면",
-      "monthly": 500000,
+      "lever": "채무 재조정",
+      "option": "만약 채무조정으로 월 20만 준다면",
+      "monthly": 200000,
+      "gain_over_horizon": 3060000,
+      "starts": "2026-12",
+      "requires": [
+        "신용회복위원회 1600-5500 에 상담한다",
+        "상담만으로 기록이 남는지 먼저 묻는다"
+      ]
+    },
+    {
+      "lever": "과장 승진 — 연봉",
+      "option": "만약 세후 +80만이라면",
+      "monthly": 800000,
       "gain_over_horizon": 2500000,
       "starts": "2027-01",
       "requires": [
-        "연봉협상에서 그 선을 받아낸다",
         "DX 1차 결과를 근거로 쓴다",
-        "지각 0 을 유지한다"
-      ]
-    },
-    {
-      "lever": "고정비 — 통신·보험·금리",
-      "option": "월 23만 줄인다",
-      "monthly": 230000,
-      "gain_over_horizon": 1380000,
-      "starts": "2026-12",
-      "requires": [
-        "통신 약정을 확인하고 요금제를 바꾼다",
-        "금리 인하 요구권을 쓰거나 대환한다"
+        "지각 0 을 유지한다",
+        "자동화 구축 경력을 정리해 간다"
       ]
     },
     {
       "lever": "주거",
-      "option": "월 25만 줄인다",
-      "monthly": 250000,
-      "gain_over_horizon": 500000,
+      "option": "월 50만 줄인다",
+      "monthly": 500000,
+      "gain_over_horizon": 1000000,
       "starts": "2027-04",
       "requires": [
         "2027-01 까지 대안을 알아본다",
-        "계약서에서 통보 기한을 확인한다"
+        "계약서에서 통보 기한을 확인한다",
+        "이사 비용을 계산에 넣는다"
+      ]
+    },
+    {
+      "lever": "대출 금리",
+      "option": "대환으로 — 월 12만",
+      "monthly": 120000,
+      "gain_over_horizon": 720000,
+      "starts": "2026-12",
+      "requires": [
+        "중도상환수수료를 확인한다",
+        "갈아탈 상품을 비교한다",
+        "신용점수 영향을 본다"
+      ]
+    },
+    {
+      "lever": "통신 요금",
+      "option": "알뜰폰으로 — 월 10만",
+      "monthly": 100000,
+      "gain_over_horizon": 600000,
+      "starts": "2026-12",
+      "requires": [
+        "약정과 위약금을 확인한다",
+        "번호이동 가능 시점을 확인한다"
+      ]
+    },
+    {
+      "lever": "보험",
+      "option": "월 10만 줄인다",
+      "monthly": 100000,
+      "gain_over_horizon": 600000,
+      "starts": "2026-12",
+      "requires": [
+        "중복 보장을 찾는다",
+        "**보장 공백이 생기는지 먼저 본다**"
+      ]
+    },
+    {
+      "lever": "구독·정기결제",
+      "option": "월 7만 줄인다",
+      "monthly": 70000,
+      "gain_over_horizon": 420000,
+      "starts": "2026-12",
+      "requires": [
+        "결제 내역에서 구독을 전부 찾아낸다",
+        "안 쓰는 것을 해지한다"
       ]
     }
   ],
-  "base_end": -12651610,
+  "base_end": -7854118,
   "scored": [],
   "predictions_added": 0,
   "targets": [
     {
       "path": "best",
       "label": "최선",
-      "monthly_need": 936528,
-      "horizon_need": 323834,
+      "monthly_need": 0,
+      "horizon_need": 0,
       "effective_months": 5
     },
     {
       "path": "likely",
       "label": "그럴듯한",
-      "monthly_need": 2069232,
-      "horizon_need": 1483078,
+      "monthly_need": 1229650,
+      "horizon_need": 675580,
       "effective_months": 5
     },
     {
       "path": "worst",
       "label": "아무것도 안 하면",
-      "monthly_need": 2941935,
-      "horizon_need": 2530322,
+      "monthly_need": 2682353,
+      "horizon_need": 2218824,
       "effective_months": 5
     }
   ],
   "promo_starts": "2027-01",
   "income_now": 2600000,
-  "promo_note": "승진 인상분은 **모든 경로에서 0** 이다. 미정이고(FACT-0210) 추정하면 최선 경로가 부풀려진다. 필요한 금액은 FORECAST.md 「협상 목표」에서 역산한다.",
-  "overlap_note": "레버끼리 겹치지 않게 나눴다. STABILIZE 의 '절감 100만' 중 40만은 포커 바이인이라 poker 레버로 옮겼고, spend 는 비포커 생활비만 센다. 겹쳐 세면 최선이 과대평가된다."
+  "promo_note": "승진·부업·채무조정은 **모든 경로에서 0** 이다. 금액이 미확인이고(FACT-0210) 추정하면 최선 경로가 부풀려진다. 필요한 금액은 FORECAST.md 「협상 목표」에서 역산한다.",
+  "overlap_note": "레버끼리 겹치지 않게 쪼갰다. 식음료·구독·통신·보험·금리·포커·주거는 서로 다른 칸이라 더해도 된다. 겹쳐 세면 최선이 과대평가된다."
 }

@@ -345,8 +345,9 @@ def sim_block():
         "asOf": f["made_on"], "cash": f["cash_now"], "netMonthly": f["net_monthly"],
         "startMonth": f["start"], "months": f["months"],
         "flowBasis": f.get("flow_basis", ""), "incomeNow": f.get("income_now"),
+        "groups": g.get("groups", []),
         "levers": [{"id": l["id"], "name": l["name"], "starts": l["starts"],
-                    "basis": l.get("basis", ""),
+                    "group": l.get("group", ""), "basis": l.get("basis", ""),
                     "options": [{"key": o["key"], "label": o["label"], "delta": o["delta"],
                                  "requires": o.get("requires", [])} for o in l["options"]]}
                    for l in g["levers"]],
