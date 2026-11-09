@@ -15,6 +15,7 @@
 """
 import argparse
 import json
+import re
 from pathlib import Path
 import os
 import sys
@@ -49,8 +50,12 @@ OBSERVATIONS = [
      "10월 빗썸→은행 실수령 4건 · FACT-0174 · 순유출 925,407원"),
     # 새 항목(2026-11-03)의 출발값. 확인된 것만 넣는다.
     # **열 이름을 함께 읽는다** — 4,112,686 은 '카페·간식+식비'이지 실지출이 아니다(그렇게 한 번 틀렸다).
-    ("obs-spend-202610", "spend", 6_802_360, "2026-10-31",
-     "10월 실지출(총지출 8,268,480 − 이체 1,466,120) · FACT-0182 · G1 기준선"),
+    # `spend` 는 **월 총유출(이체 포함)** 이다. 유입과 짝이 맞아야 적자가 나온다.
+    # 실지출(이체 제외)은 6,802,360 이고 그건 G1 트래커가 따로 센다 — 같은 이름으로 섞지 않는다.
+    ("obs-spend-202610", "spend", 8_268_480, "2026-10-31",
+     "10월 거래 달력 유출 전체(이체 1,466,120 포함) · FACT-0173 · 실지출만 보면 6,802,360"),
+    ("obs-inflow-202610", "inflow", 4_806_321, "2026-10-31",
+     "10월 거래 달력 유입 전체(월급 외 포함) · FACT-0173 · 적자는 유출 − 유입이다"),
     ("obs-debt-20261102", "debt", 47_000_000, "2026-11-02",
      "토스 + KB · 월 납입 790,000 · 금리 7.8%대 · FACT-0178"),
     ("obs-income-20261028", "income", 2_600_000, "2026-10-28",
@@ -354,11 +359,52 @@ def sim_block():
     }
 
 
+def check_against_model(data):
+    """생성기와 앱 스키마가 어긋나는지 **model.ts 를 직접 읽어** 본다.
+
+    2026-11-09: repeat 에 'monthly' 를 넣었는데 스키마에 없어 가져오기가 통째로 거부됐다.
+    생성기를 고치고 검증기를 따로 돌려야 했던 것이 원인이라, 생성기가 스스로 보게 했다.
+    (전체 검증은 app/tools/verify-import.mjs 가 한다 — 이건 빠른 1차 그물이다.)
+    """
+    src = (Path(__file__).resolve().parent.parent / "app" / "src" / "model.ts").read_text(encoding="utf-8")
+
+    def allowed(field):
+        m = re.search(field + r":z\.enum\(\[([^\]]*)\]\)", src)
+        return set(re.findall(r"'([^']+)'", m.group(1))) if m else None
+
+    problems = []
+    for field, rows in (("repeat", [q["repeat"] for q in data["quests"]]),
+                        ("status", [q["status"] for q in data["quests"]]),
+                        ("kind", [o["kind"] for o in data["observations"]])):
+        ok = allowed(field)
+        if ok is None:
+            problems.append(f"model.ts 에서 {field} 목록을 못 찾았다 — 검사를 건너뛴다")
+            continue
+        bad = sorted(set(rows) - ok)
+        if bad:
+            problems.append(f"{field}: {bad} 는 앱 스키마에 없다 (허용: {sorted(ok)})")
+    ids = [q["id"] for q in data["quests"]] + [p["id"] for p in data["plans"]]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        problems.append(f"중복 ID: {dup}")
+    plans = {p["id"] for p in data["plans"]}
+    orphan = sorted({q["planId"] for q in data["quests"] if q["planId"] and q["planId"] not in plans})
+    if orphan:
+        problems.append(f"없는 플랜을 가리키는 퀘스트: {orphan}")
+    return problems
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--print", action="store_true", dest="show")
     a = ap.parse_args()
     data = build()
+    problems = check_against_model(data)
+    if problems:
+        print("앱 스키마와 어긋난다 — 이대로 가져오면 거부된다:")
+        for x in problems:
+            print("  " + x)
+        return 1
     text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
     if a.show:
         print(text)
