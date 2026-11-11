@@ -34,7 +34,12 @@ if [ -f .env.local ]; then
 fi
 
 # 3) 엔진이 건드리는 경로만 커밋한다. 남의 변경을 삼키지 않는다.
-PATHS="journal state/NOW.md simulation/_derived.json simulation/FORECAST.md simulation/_forecast.json simulation/_predictions.jsonl reality/facts.json reality/sources.json input/.applied.json"
+# 아직 없는 경로를 넣으면 git add 가 통째로 실패한다 — journal/ 은 첫 일기 전까지 없다.
+PATHS=""
+for pth in journal state/NOW.md simulation/_derived.json simulation/FORECAST.md            simulation/_forecast.json simulation/_predictions.jsonl            reality/facts.json reality/sources.json input/.applied.json; do
+  [ -e "$pth" ] && PATHS="$PATHS $pth"
+done
+[ -n "$PATHS" ] || exit 0
 git add -- $PATHS 2>/dev/null
 if git diff --cached --quiet -- $PATHS 2>/dev/null; then
   :
