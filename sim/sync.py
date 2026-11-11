@@ -11,6 +11,7 @@
 """
 import json
 import sys
+import uuid
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -82,7 +83,7 @@ def fetch(cfg, token, uid):
 
 
 def save(cfg, token, data, revision):
-    mutation = "sim-{}".format(datetime.now(KST).strftime("%Y%m%dT%H%M%S"))
+    mutation = str(uuid.uuid4())      # RPC 가 uuid 를 요구한다. 문자열 ID 는 400 으로 거부된다.
     r = call(cfg["LIFE_SUPABASE_URL"], cfg["LIFE_SUPABASE_KEY"],
              "/rest/v1/rpc/save_life_workspace",
              {"expected_revision": revision, "new_data": data, "mutation_id": mutation},
