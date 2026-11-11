@@ -28,8 +28,13 @@ command -v "$PY" >/dev/null 2>&1 || { echo "sim: python 이 없어 건너뛴다"
 LIFE_SIM_RUNNING=1 PYTHONIOENCODING=utf-8 "$PY" sim/run.py >"$LOG" 2>&1
 STATUS=$?
 
+# 2-1) 웹과 주고받는다. 자격증명이 없으면 그냥 건너뛴다 — 커밋을 막지 않는다.
+if [ -f .env.local ]; then
+  LIFE_SIM_RUNNING=1 PYTHONIOENCODING=utf-8 "$PY" sim/sync.py >>"$LOG" 2>&1 || true
+fi
+
 # 3) 엔진이 건드리는 경로만 커밋한다. 남의 변경을 삼키지 않는다.
-PATHS="state/NOW.md simulation/_derived.json simulation/FORECAST.md simulation/_forecast.json simulation/_predictions.jsonl reality/facts.json reality/sources.json input/.applied.json"
+PATHS="journal state/NOW.md simulation/_derived.json simulation/FORECAST.md simulation/_forecast.json simulation/_predictions.jsonl reality/facts.json reality/sources.json input/.applied.json"
 git add -- $PATHS 2>/dev/null
 if git diff --cached --quiet -- $PATHS 2>/dev/null; then
   :
