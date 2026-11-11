@@ -52,6 +52,26 @@ else
   LIFE_SIM_RUNNING=1 git commit -q -m "sim: $SUMMARY" -- $PATHS
 fi
 
+# 3-1) app/ 이 바뀌었으면 public-app 에 따라 붙인다.
+#      main 은 개인 기록이 있어 원격에 못 올리고, 앱은 public-app 으로만 나간다.
+#      오늘 두 번 포팅을 빠뜨려 '올렸는데 안 바뀐다' 가 났다(2026-11-11). **push 는 사람이 한다.**
+if git diff --quiet HEAD~1 HEAD -- app 2>/dev/null; then
+  :
+else
+  WT="$(git rev-parse --git-dir)/life-public-app"
+  rm -rf "$WT" 2>/dev/null
+  if git worktree add --quiet "$WT" public-app 2>>"$LOG"; then
+    SUBJ=$(git log -1 --pretty=%s)
+    if git -C "$WT" checkout main -- app 2>>"$LOG" &&
+       ! git -C "$WT" diff --cached --quiet -- app 2>/dev/null; then
+      git -C "$WT" commit -q -m "$SUBJ" -m "(main 에서 app/ 만 따라 붙였다 — post-commit 훅)" -- app 2>>"$LOG"         && echo "public-app: 따라 붙였다 — push 하면 배포된다"
+    fi
+    git worktree remove --force "$WT" 2>>"$LOG"
+  else
+    echo "public-app: 워크트리를 못 열었다 — $LOG 를 본다"
+  fi
+fi
+
 # 4) 사람에게는 한 줄만. 자세한 것은 로그에 있다.
 if [ "$STATUS" -ne 0 ]; then
   echo "sim: 입력에 문제가 있다 — $LOG 를 본다"

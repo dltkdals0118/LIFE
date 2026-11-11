@@ -87,6 +87,13 @@ input/inbox.tsv -> sim/run.py -> sim/sync.py -> Supabase -> 웹 (자동)
 스키마의 `quests`·`plans`·`rewards`·`reviews` 는 **남겨 뒀다** — 지우면 기존 워크스페이스가
 `parseBackup` 에서 거부돼 앱이 통째로 안 열린다. 화면만 없앴고 생성기도 더는 만들지 않는다.
 
+### app/ 은 커밋하면 public-app 에 자동으로 따라 붙는다 (2026-11-11)
+사용자 지시: *"앱변경을 자동으로 따라가게 해줘."*
+`main` 은 개인 기록이 있어 원격에 못 올리고, 앱은 `public-app` 으로만 나간다. 그 둘을 손으로 잇다가
+**두 번 빠뜨려 "올렸는데 안 바뀐다" 가 났다.** 이제 훅이 `app/` 변경을 감지해 같은 제목으로 따라 붙인다.
+
+**push 는 여전히 사람이 한다** — `git push origin public-app:main`. 되돌릴 수 없는 외부 동작이다.
+
 **GitHub Actions 로는 못 한다.** 저장소가 공개이고 개인 기록은 로컬 `main` 에만 있다.
 Actions 에서 돌리려면 `reality/`·`state/` 를 공개 원격에 올려야 한다 — 그래서 **로컬 훅이다.**
 
