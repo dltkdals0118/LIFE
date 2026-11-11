@@ -319,19 +319,17 @@ def build():
         "name": "나의 LIFE",
         "chapter": "선택지를 지키며 생활 안정화",
         "domains": DOMAINS,
-        "quests": [{"id": i, "title": t, "domainId": d, "minutes": m, "xp": x, "due": due,
+        # 2026-11-09: 앱이 시뮬레이션과 일기 둘만 남아 퀘스트·플랜·보상을 내보내지 않는다.
+        # QUESTS·PLANS·REWARDS 정의는 아래에 그대로 두었다 — 되살리려면 이 세 줄만 바꾸면 된다.
+        "quests": [], "plans": [], "rewards": [], "rewardBudget": None,
+        "journal": [],      # 웹이 주인이다. 엔진은 빈 배열을 보내고 sync 가 서버 것을 지킨다.
+        "_quests_disabled": [{"id": i, "title": t, "domainId": d, "minutes": m, "xp": x, "due": due,
                     "status": "ready", "criterion": c, "partialCriterion": "", "minimumCriterion": "",
                     "planId": p, "repeat": rp, "completedAt": None, "outcome": None}
                    for i, t, d, m, x, due, c, p, rp in QUESTS],
-        "plans": PLANS,
         "observations": [{"id": i, "kind": k, "value": v, "date": d, "note": n}
                          for i, k, v, d, n in OBSERVATIONS],
-        "rewards": [{"id": i, "title": t, "type": ty, "cost": c, "requiredXp": xp,
-                     "domainId": d, "note": n, "status": "wish", "spent": None,
-                     "usedAt": None, "reservedAt": None}
-                    for i, t, ty, c, xp, d, n in REWARDS],
         "reviews": [],
-        "rewardBudget": REWARD_BUDGET,
         "sim": sim_block(),
         "events": EVENTS,
     }
@@ -399,6 +397,7 @@ def main():
     ap.add_argument("--print", action="store_true", dest="show")
     a = ap.parse_args()
     data = build()
+    data.pop("_quests_disabled", None)      # 정의를 들고 다니지 않는다
     problems = check_against_model(data)
     if problems:
         print("앱 스키마와 어긋난다 — 이대로 가져오면 거부된다:")
@@ -417,7 +416,8 @@ def main():
     print(f"썼다: {out}")
     print(f"  분야 {len(data['domains'])} · 퀘스트 {len(data['quests'])} · "
           f"플랜 {len(data['plans'])} · 관측 {len(data['observations'])}")
-    print(f"  보상 {len(data['rewards'])} · 예산 {REWARD_BUDGET:,}원")
+    sim = data.get("sim") or {}
+    print(f"  손잡이 {len(sim.get('levers') or [])}개 · 일기는 웹이 주인이라 비워 보낸다")
     print("  수면은 넣지 않았다 — 3일치뿐이고 날짜 대응이 추정이다. 오늘부터 본인이 적는다.")
     print("  보상은 '사실'이 아니라 바꾸라고 둔 기본값이다. 제목·금액·조건을 앱에서 고치면 된다.")
     print("  관심(음악·미술·포커)과 하고 싶은 것(앨범·책·대회)을 근거로 골랐다 — FACT-0120.")
