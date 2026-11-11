@@ -20,7 +20,10 @@
         "housing": "A",
         "promo": "D",
         "side": "C",
-        "restructure": "B"
+        "restructure": "B",
+        "sleep": "B",
+        "study": "B",
+        "exercise": "B"
       },
       "rows": [
         {
@@ -107,11 +110,11 @@
           ]
         },
         {
-          "lever": "포커 통장 순유출",
-          "option": "순유출 0 으로",
+          "lever": "포커 — 시간과 송금",
+          "option": "거의 안 한다",
           "requires": [
-            "주간 송금 상한을 정하고 지킨다",
-            "입출금을 그때그때 적는다"
+            "주간 송금 상한을 0 으로 정한다",
+            "그 시간에 무엇을 할지 먼저 정한다"
           ]
         },
         {
@@ -121,6 +124,20 @@
             "2027-01 까지 대안을 알아본다",
             "계약서에서 통보 기한을 확인한다",
             "이사 비용을 계산에 넣는다"
+          ]
+        },
+        {
+          "lever": "수면 챙기기",
+          "option": "하루 30분 더 잔다",
+          "requires": [
+            "잠드는 시각을 정해 둔다"
+          ]
+        },
+        {
+          "lever": "공부 — 수학·영어·책",
+          "option": "하루 30분",
+          "requires": [
+            "할 시간을 고정한다"
           ]
         }
       ]
@@ -134,53 +151,56 @@
         "telecom": "B",
         "insurance": "C",
         "rate": "B",
-        "poker": "B",
+        "poker": "C",
         "housing": "B",
         "promo": "D",
         "side": "C",
-        "restructure": "B"
+        "restructure": "B",
+        "sleep": "B",
+        "study": "C",
+        "exercise": "B"
       },
       "rows": [
         {
           "month": "2026-12",
-          "flow": -1479650,
-          "cash": 3520350,
-          "lever_gain": 1202703
+          "flow": -1634353,
+          "cash": 3365647,
+          "lever_gain": 1048000
         },
         {
           "month": "2027-01",
-          "flow": -1479650,
-          "cash": 2040700,
-          "lever_gain": 1202703
+          "flow": -1634353,
+          "cash": 1731294,
+          "lever_gain": 1048000
         },
         {
           "month": "2027-02",
-          "flow": -1479650,
-          "cash": 561050,
-          "lever_gain": 1202703
+          "flow": -1634353,
+          "cash": 96941,
+          "lever_gain": 1048000
         },
         {
           "month": "2027-03",
-          "flow": -1479650,
-          "cash": -918600,
-          "lever_gain": 1202703
+          "flow": -1634353,
+          "cash": -1537412,
+          "lever_gain": 1048000
         },
         {
           "month": "2027-04",
-          "flow": -1229650,
-          "cash": -2148250,
-          "lever_gain": 1452703
+          "flow": -1384353,
+          "cash": -2921765,
+          "lever_gain": 1298000
         },
         {
           "month": "2027-05",
-          "flow": -1229650,
-          "cash": -3377900,
-          "lever_gain": 1452703
+          "flow": -1384353,
+          "cash": -4306118,
+          "lever_gain": 1298000
         }
       ],
-      "end_cash": -3377900,
+      "end_cash": -4306118,
       "zero_month": "2027-03",
-      "end_flow": -1229650,
+      "end_flow": -1384353,
       "requires": [
         {
           "lever": "식음료 — 카페·간식·식비",
@@ -212,8 +232,8 @@
           ]
         },
         {
-          "lever": "포커 통장 순유출",
-          "option": "절반으로",
+          "lever": "포커 — 시간과 송금",
+          "option": "하루 3시간쯤",
           "requires": [
             "주간 송금 상한을 정한다"
           ]
@@ -224,6 +244,13 @@
           "requires": [
             "2027-01 까지 대안을 알아본다",
             "계약서에서 통보 기한을 확인한다"
+          ]
+        },
+        {
+          "lever": "수면 챙기기",
+          "option": "하루 30분 더 잔다",
+          "requires": [
+            "잠드는 시각을 정해 둔다"
           ]
         }
       ]
@@ -237,11 +264,14 @@
         "telecom": "C",
         "insurance": "C",
         "rate": "C",
-        "poker": "C",
+        "poker": "D",
         "housing": "C",
         "promo": "D",
         "side": "C",
-        "restructure": "B"
+        "restructure": "B",
+        "sleep": "C",
+        "study": "C",
+        "exercise": "C"
       },
       "rows": [
         {
@@ -301,14 +331,14 @@
       ]
     },
     {
-      "lever": "포커 통장 순유출",
-      "option": "순유출 0 으로",
+      "lever": "포커 — 시간과 송금",
+      "option": "거의 안 한다",
       "monthly": 925407,
       "gain_over_horizon": 5552442,
       "starts": "2026-12",
       "requires": [
-        "주간 송금 상한을 정하고 지킨다",
-        "입출금을 그때그때 적는다"
+        "주간 송금 상한을 0 으로 정한다",
+        "그 시간에 무엇을 할지 먼저 정한다"
       ]
     },
     {
@@ -402,6 +432,38 @@
         "결제 내역에서 구독을 전부 찾아낸다",
         "안 쓰는 것을 해지한다"
       ]
+    },
+    {
+      "lever": "수면 챙기기",
+      "option": "하루 1시간 더 잔다",
+      "monthly": 0,
+      "gain_over_horizon": 0,
+      "starts": "2026-12",
+      "requires": [
+        "잠드는 시각을 정해 둔다",
+        "포커 딥런으로 회복 기회를 놓치지 않는다",
+        "진료 때 출근 영향이 생겼다고 전한다"
+      ]
+    },
+    {
+      "lever": "공부 — 수학·영어·책",
+      "option": "하루 1시간",
+      "monthly": 0,
+      "gain_over_horizon": 0,
+      "starts": "2026-12",
+      "requires": [
+        "할 시간을 고정한다"
+      ]
+    },
+    {
+      "lever": "운동",
+      "option": "하루 40분",
+      "monthly": 0,
+      "gain_over_horizon": 0,
+      "starts": "2026-12",
+      "requires": [
+        "요일과 시간을 정한다"
+      ]
     }
   ],
   "base_end": -11094118,
@@ -418,8 +480,8 @@
     {
       "path": "likely",
       "label": "그럴듯한",
-      "monthly_need": 1229650,
-      "horizon_need": 675580,
+      "monthly_need": 1384353,
+      "horizon_need": 861224,
       "effective_months": 5
     },
     {
