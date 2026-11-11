@@ -5,6 +5,8 @@ import { createDemo, createEmpty, parseBackup, uid, type Workspace } from './mod
 
 export type Config={url:string;key:string};
 type Envelope={data:Workspace;revision:number;dirty:boolean;requestId:string};
+// 기기 캐시는 **반드시 parseBackup 을 거친 결과를 쓴다.** 원본을 그대로 쓰면 zod 기본값이 붙지 않아
+// 나중에 생긴 칸이 undefined 로 남고, 그 칸을 읽는 화면이 첫 렌더에서 터진다(2026-11-11 백지 사고).
 const fresh=(data:Workspace):Envelope=>({data,revision:0,dirty:false,requestId:uid()});
 export function configFromStorage():Config|null{try{const c=JSON.parse(localStorage.getItem('life:config')||'null');if(c)return c;const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;return url&&key?{url,key}:null;}catch{return null;}}
 export function validConfig(c:Config){const u=new URL(c.url);if(u.protocol!=='https:'||!u.hostname.endsWith('.supabase.co')||u.pathname!=='/'||u.search||u.username)throw Error('https://프로젝트.supabase.co 형식의 프로젝트 URL을 입력해 주세요.');if(!c.key.startsWith('sb_publishable_')){try{const payload=JSON.parse(atob(c.key.split('.')[1]));if(payload.role!=='anon')throw Error();}catch{throw Error('공개 publishable key 또는 anon key만 사용할 수 있습니다. 비밀 키를 입력하지 마세요.');}}}
