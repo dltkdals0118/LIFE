@@ -914,6 +914,17 @@
       "redacted_summary": "cash = 5000000 · 본인 확인 — 10/31 과 같다",
       "access_mode": "local_file",
       "limitation": "본인이 직접 적은 값이다. 자료로 대조하지 않았다."
+    },
+    {
+      "id": "SRC-134",
+      "type": "user_statement",
+      "title": "2026-11-14 본인 요청 — AI 에이전트·마케팅·SEO 스킬을 한 단계 올리는 커리큘럼",
+      "stated_at": "2026-11-14",
+      "checked_at": "2026-11-14T10:00:00+09:00",
+      "locator": "대화",
+      "redacted_summary": "\"내가 ai 에이전트와 마케팅, seo 관련해서 스킬를 한단계 상승시켜야 하는데, 어떻게 상승시키면 좋을지 커리큘럼을 짜주고 life에 반영해줘.\"",
+      "access_mode": "user_statement",
+      "limitation": "어느 수준을 '한 단계'로 보는지, 쓸 수 있는 예산·시간 상한을 말하지 않았다. 하루 1시간은 FACT-0097 에서 우리가 잡은 상한이다."
     }
   ]
 }
