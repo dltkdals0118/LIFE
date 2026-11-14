@@ -21,6 +21,11 @@ ROOT=$(git rev-parse --show-toplevel)
 cd "$ROOT" || exit 0
 LOG="sim/.last-run.log"
 
+# 이 커밋이 app/ 을 건드렸나 — **지금 판단한다.** 아래에서 sim: 커밋을 찍으면 HEAD 가 옮겨가
+# 'HEAD~1..HEAD 에 app 변경' 이 거짓이 된다. 실제로 그래서 포팅이 조용히 건너뛰어졌다(2026-11-15).
+APP_CHANGED=no
+git diff --quiet HEAD~1 HEAD -- app 2>/dev/null || APP_CHANGED=yes
+
 PY=python
 command -v python >/dev/null 2>&1 || PY=python3
 command -v "$PY" >/dev/null 2>&1 || { echo "sim: python 이 없어 건너뛴다"; exit 0; }
@@ -55,7 +60,7 @@ fi
 # 3-1) app/ 이 바뀌었으면 public-app 에 따라 붙인다.
 #      main 은 개인 기록이 있어 원격에 못 올리고, 앱은 public-app 으로만 나간다.
 #      오늘 두 번 포팅을 빠뜨려 '올렸는데 안 바뀐다' 가 났다(2026-11-11). **push 는 사람이 한다.**
-if git diff --quiet HEAD~1 HEAD -- app 2>/dev/null; then
+if [ "$APP_CHANGED" != "yes" ]; then
   :
 else
   # .git 안에 워크트리를 만들면 git 이 index.lock 을 못 만든다 — 바깥에 둔다.
