@@ -102,6 +102,8 @@ def local_import():
 
 def save_journal(entries):
     """웹에서 쓴 일기를 저장소로 받아 적는다. 하루 한 파일."""
+    if not entries:
+        return []          # 빈 폴더를 만들면 훅이 그걸 커밋하려다 실패한다(git 은 빈 디렉터리를 모른다)
     out = ROOT / "journal"
     out.mkdir(exist_ok=True)
     wrote = []
