@@ -283,7 +283,7 @@ def derive():
             free = v["income"] - cost
             if free <= 0:
                 band.append({"min_living": cost, "free_income": free,
-                             "note": "가용소득이 0 이하다 — 개인회생이 아니라 다른 경로를 봐야 한다(H2)."})
+                             "note": "이 가정에서 잔여소득이 0 이하. 사건의 신청 가능성은 별도 상담이 필요하다."})
                 continue
             total = free * months
             band.append({
@@ -292,7 +292,7 @@ def derive():
                 "payment_delta": (free - v["debt_payment"]) if need("debt_payment") else None,
             })
         out["rehab_band"] = band
-        out["rehab_note"] = "제도 일반 설명이고 법적 판단이 아니다(H2). 최저생계비 2026 값은 미확인."
+        out["rehab_note"] = "과거 생계비 가정의 산술 예시이며 사건의 예상 변제액·면책액이 아니다. 인정 생계비·청산가치·기간·비용 미확인. 상담·서류 준비 중(완료 미확인). execution/REHABILITATION_PREP_20261115.md 참조."
     if need("spend"):
         out["univ_fulltime_12m"] = v["spend"] * 12
     return {
@@ -354,8 +354,8 @@ def now_md(d):
         L.append("- 전업 1년의 **상한** {} (유출×12. 이체가 섞여 있어 실제로는 이보다 작다)".format(
             won(g["univ_fulltime_12m"])))
     if "rehab_band" in g:
-        L += ["", "### 개인회생 (제도 일반 설명 · 법적 판단 아님)", "",
-              "| 최저생계비 가정 | 가용소득 | 36개월 변제 | 면책 | 지금 납입 대비 |",
+        L += ["", "### 개인회생 (과거 가정의 산술 예시 · 사건 예상액 아님)", "",
+              "| 생계비 가정 | 소득 차액 | 36개월 단순 합계 | 채무와 차액(면책 확정 아님) | 지금 납입 대비 |",
               "|---:|---:|---:|---:|---:|"]
         for b in g["rehab_band"]:
             if "total_repaid" not in b:
