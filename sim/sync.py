@@ -20,8 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
 ENV = ROOT / ".env.local"
-MINE = ("sim", "observations")          # 엔진이 주인인 칸
-THEIRS = ("journal",)                   # 웹이 주인인 칸
+MINE = ("sim", "observations", "curriculum")              # 엔진이 주인인 칸
+THEIRS = ("journal", "simPicks", "curriculumDone")        # 웹이 주인인 칸 — 덮지 않는다
 
 
 def env():

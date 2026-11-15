@@ -331,8 +331,20 @@ def build():
                          for i, k, v, d, n in OBSERVATIONS],
         "reviews": [],
         "sim": sim_block(),
+        "curriculum": curriculum_block(),
+        # 진도와 고른 조합은 **웹이 주인**이다. 엔진은 빈 값을 보내고 sync 가 서버 것을 지킨다.
+        "simPicks": {}, "curriculumDone": [],
         "events": EVENTS,
     }
+
+
+def curriculum_block():
+    """커리큘럼 정의를 앱으로 넘긴다. 진도(done)는 웹이 가지므로 여기 담지 않는다."""
+    p = Path(__file__).resolve().parent.parent / "sim" / "curriculum.json"
+    if not p.exists():
+        return None
+    c = json.loads(p.read_text(encoding="utf-8"))
+    return {k: c[k] for k in ("title", "subtitle", "areas", "phases", "weeks") if k in c}
 
 
 def sim_block():
