@@ -94,6 +94,17 @@ input/inbox.tsv -> sim/run.py -> sim/sync.py -> Supabase -> 웹 (자동)
 
 **push 는 여전히 사람이 한다** — `git push origin public-app:main`. 되돌릴 수 없는 외부 동작이다.
 
+### main 은 올리지 않는다 — 훅이 막는다 (2026-11-15)
+개인 기록(`reality/` · `state/` · `simulation/` · `journal/`)이 전부 `main` 에 있고 **저장소는 공개다.**
+앱은 `public-app` 브랜치로만 나간다.
+
+`.githooks/pre-push` 가 `refs/heads/main` 을 밀려는 시도를 거부한다.
+**`branch.main.pushRemote` 만으로는 부족하다** — remote 를 명시하면 그 설정이 무시된다.
+실제로 `git push origin` 이 혼자 실행돼 main 을 올리려 했고, 그때 막아 준 것은
+**non-fast-forward 였지 장치가 아니었다.** 원격이 뒤처져 있었으면 그대로 나갔다.
+
+정말 필요하면 `LIFE_ALLOW_MAIN_PUSH=1 git push …`.
+
 **GitHub Actions 로는 못 한다.** 저장소가 공개이고 개인 기록은 로컬 `main` 에만 있다.
 Actions 에서 돌리려면 `reality/`·`state/` 를 공개 원격에 올려야 한다 — 그래서 **로컬 훅이다.**
 
