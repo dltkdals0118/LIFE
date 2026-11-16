@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import Character from './Character';
+import Character3D, {ACTOR_BOX} from './Character3D';
 import {projectCash, picksOf, defaultPicks, today, won, type Sim, type Workspace} from './model';
 
 /** 메인 화면 — 갈림길에 선 사람.
@@ -110,6 +111,24 @@ function Scene({tilt, boxRef, drop, rise, months}: {
   drop: number[] | null; rise: number[] | null; months: string[];
 }) {
   const {w, h} = VB;
+  // 3D 캐릭터가 준비되기 전까지는 2D 캐릭터가 서 있는다. 1.4MB 를 기다리는 동안
+  // 자리가 비면 장면이 무너진다 — 길만 있고 선 사람이 없다.
+  const [ready, setReady] = useState(false);
+  // SVG 는 preserveAspectRatio="slice" 라 화면 배율이 1이 아니다. 그 배율만큼
+  // 캔버스 해상도를 올려야 3D 만 흐려지지 않는다.
+  const [svgScale, setSvgScale] = useState(1);
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const read = () => {
+      const r = el.getBoundingClientRect();
+      if (r.width && r.height) setSvgScale(Math.max(r.width / VB.w, r.height / VB.h));
+    };
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [boxRef]);
   const L = 530;          // 캐릭터가 선 자리 — 길은 여기서 갈라진다
   const G = 400;          // 발이 닿는 높이
   const has = !!drop && !!rise && drop.length > 0;
@@ -183,7 +202,15 @@ function Scene({tilt, boxRef, drop, rise, months}: {
           <g className="home-figure-art">
             {/* 좁은 화면에서는 글과 겹친다 — 위로 올리고 조금 줄인다(.home-actor) */}
             <g className="home-actor">
-              <Character L={L} G={G}/>
+              <g style={{opacity: ready ? 0 : 1, transition: 'opacity .45s ease-out'}}>
+                <Character L={L} G={G}/>
+              </g>
+              <foreignObject x={L + ACTOR_BOX.dx} y={G + ACTOR_BOX.dy}
+                             width={ACTOR_BOX.w} height={ACTOR_BOX.h}
+                             style={{opacity: ready ? 1 : 0, transition: 'opacity .45s ease-out',
+                                     overflow: 'visible', pointerEvents: 'none'}}>
+                <Character3D scale={svgScale} onReady={() => setReady(true)}/>
+              </foreignObject>
             </g>
           </g>
         </g>
