@@ -13,11 +13,14 @@
  *  **왜 애니메이션 클립이 아니라 모프 값인가** — glb 에는 `blink`·`breathe`
  *  모프 타깃만 들어 있다. 깜빡임은 간격이 일정하면 기계로 보여서, 고정 클립
  *  대신 여기서 불규칙하게 준다. 숨은 4.2초로 SVG 시절 `home-breathe` 와 맞춘다.
+ *
+ *  **three 는 동적으로 받는다.** 정적으로 import 하면 앱 메인 청크가 gzip 기준
+ *  340KB 늘어난다 — 홈을 보지 않는 사람도, 첫 그림이 나오기 전에 전부 받는다.
+ *  나눠 두면 껍데기가 먼저 뜨고 그동안 2D 캐릭터가 자리를 지킨다.
  */
 
 import {useEffect, useRef} from 'react';
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type * as THREE from 'three';
 
 /** SVG 사용자 좌표에서 캐릭터가 차지하는 칸. `Home.tsx` 의 L·G 기준이다.
  *  dy 가 -382 이고 h 가 392 이므로 발은 칸 바닥에서 10 만큼 위에 선다. */
@@ -31,6 +34,16 @@ const BREATHE_SEC = 4.2;      // SVG 시절 home-breathe 와 같은 주기
 const BLINK_CLOSE = 0.09;     // 감기는 데 걸리는 시간(초)
 const BLINK_OPEN = 0.13;
 const BLINK_GAP = [3.2, 7.4]; // 다음 깜빡임까지
+
+type Three = typeof THREE;
+type LoaderCtor = new () => {
+  load: (
+    url: string,
+    ok: (gltf: {scene: THREE.Object3D}) => void,
+    progress?: unknown,
+    fail?: (e: unknown) => void,
+  ) => void;
+};
 
 export default function Character3D({scale, onReady}: {scale: number; onReady?: () => void}) {
   const host = useRef<HTMLDivElement>(null);
@@ -46,20 +59,46 @@ export default function Character3D({scale, onReady}: {scale: number; onReady?: 
     const el = host.current;
     if (!el) return;
 
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+
+    (async () => {
+      const [three, loaders] = await Promise.all([
+        import('three'),
+        import('three/examples/jsm/loaders/GLTFLoader.js'),
+      ]);
+      if (cancelled) return;
+      stop = mount(el, three, loaders.GLTFLoader as unknown as LoaderCtor,
+                   scaleRef, readyCb);
+    })().catch(err => console.warn('[Character3D] 3D 를 띄우지 못했습니다', err));
+
+    return () => { cancelled = true; stop?.(); };
+  }, []);
+
+  return <div ref={host} style={{width: '100%', height: '100%'}}/>;
+}
+
+function mount(
+  el: HTMLDivElement,
+  T: Three,
+  GLTFLoader: LoaderCtor,
+  scaleRef: {current: number},
+  readyCb: {current: (() => void) | undefined},
+) {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const renderer = new THREE.WebGLRenderer({alpha: true, antialias: true});
+    const renderer = new T.WebGLRenderer({alpha: true, antialias: true});
     renderer.setClearAlpha(0);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.outputColorSpace = T.SRGBColorSpace;
     // ACES 는 밝은 쪽을 눌러 준다. 장면이 거의 검은 배경이라 그대로 두면
     // 캐릭터가 바닥 어둠에 묻힌다 — 2D 때는 림라이트로 떠 있었다.
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.55;
     el.appendChild(renderer.domElement);
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.display = 'block';
 
-    const scene = new THREE.Scene();
+    const scene = new T.Scene();
 
     // 축 주의 — 블렌더는 Z 가 위지만 **glTF 는 Y 가 위다.** 내보내면서 바뀐다.
     // 블렌더 기준으로 카메라를 두면 캐릭터를 아래에서 비스듬히 보게 된다
@@ -71,22 +110,22 @@ export default function Character3D({scale, onReady}: {scale: number; onReady?: 
     const fov = 26;
     const dist = (FRAME_H / 2) / Math.tan((fov / 2) * Math.PI / 180);
     const centreY = FRAME_H / 2 - (ACTOR_BOX.h + ACTOR_BOX.dy) / ACTOR_BOX.h * FRAME_H;
-    const camera = new THREE.PerspectiveCamera(fov, ACTOR_BOX.w / ACTOR_BOX.h, 0.1, 30);
+    const camera = new T.PerspectiveCamera(fov, ACTOR_BOX.w / ACTOR_BOX.h, 0.1, 30);
     camera.position.set(0, centreY, dist);
     camera.lookAt(0, centreY, 0);
 
     // 빛은 길 쪽(오른쪽)에서 온다 — 장면의 glow 와 SVG 림라이트가 그렇게 돼 있다.
-    const key = new THREE.DirectionalLight(0xffe8c8, 3.4);
+    const key = new T.DirectionalLight(0xffe8c8, 3.4);
     key.position.set(2.2, 2.8, 2.6);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xe3bd72, 3.2);   // 길 쪽에서 오는 림라이트
+    const rim = new T.DirectionalLight(0xe3bd72, 3.2);   // 길 쪽에서 오는 림라이트
     rim.position.set(3.0, 1.6, -1.8);
     scene.add(rim);
-    const fill = new THREE.DirectionalLight(0x8fc2d6, 0.9);
+    const fill = new T.DirectionalLight(0x8fc2d6, 0.9);
     fill.position.set(-2.8, 0.8, 1.6);
     scene.add(fill);
-    scene.add(new THREE.HemisphereLight(0xbfe4d2, 0x16262f, 1.1));
-    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+    scene.add(new T.HemisphereLight(0xbfe4d2, 0x16262f, 1.1));
+    scene.add(new T.AmbientLight(0xffffff, 0.35));
 
     let mesh: THREE.Mesh | null = null;
     let iBlink = -1;
@@ -188,9 +227,6 @@ export default function Character3D({scale, onReady}: {scale: number; onReady?: 
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, []);
-
-  return <div ref={host} style={{width: '100%', height: '100%'}}/>;
 }
 
 function rand(a: number, b: number) {
